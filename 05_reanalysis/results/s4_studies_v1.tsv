@@ -1,0 +1,11 @@
+study	lab	mode	in_direction_count	in_full_text_edition	interval
+S01_Cesar	Cenicafé	paired	yes	yes	yes
+S02_PRJEB67468	Cenicafé	groups	no_lot_confounded	no	no
+S03_Nanegal2015	VUB+Nestlé	paired	yes	yes	no
+S04_Zhang_Yunnan	VUB+Nestlé	paired	yes	yes	no
+S05_Nanegal2014	VUB+Nestlé	paired	yes	yes	no
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	groups	yes	yes	no
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	groups	yes	yes	no
+S08_UFPR_Mozambique	UFPR	paired	yes	yes	no
+S09_PRJNA666881_Honduras	UFPR	groups	yes	no	no
+S10_PRJEB94051_Narino	single:PRJEB94051	paired	yes	no	no

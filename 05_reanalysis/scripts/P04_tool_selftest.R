@@ -1,0 +1,25 @@
+# 道具の自己点検（私たちの配列は使わない）。DADA2 に付いてくる例の配列（extdata の sam1F/sam2F 等・
+# 研究と関係の無い例）で、読み込み→質で切る→誤りの型→ASV→キメラ→分類（SILVA 138.2・UNITE 10.2 の
+# 読み込みと実行）が最後まで動くかだけを見る。結果の中身は記録しない（動いたか・時間・ASV の数だけ）。
+suppressPackageStartupMessages({library(dada2); library(jsonlite)})
+args <- commandArgs(trailingOnly = TRUE)
+root <- args[1]
+t0 <- Sys.time()
+cat("dada2", as.character(packageVersion("dada2")), "R", R.version.string, "\n")
+ex <- system.file("extdata", package = "dada2")
+fq <- sort(list.files(ex, pattern = "^sam[0-9]F\\.fastq\\.gz$", full.names = TRUE))
+cat("例の fastq：", length(fq), "\n")
+out <- file.path(tempdir(), "selftest"); dir.create(out, showWarnings = FALSE)
+filt <- file.path(out, basename(fq))
+ft <- filterAndTrim(fq, filt, truncLen = 240, maxEE = 2, multithread = 4)
+err <- learnErrors(filt, multithread = 4, verbose = 0)
+dd <- dada(filt, err = err, multithread = 4, verbose = 0)
+st <- removeBimeraDenovo(makeSequenceTable(dd), multithread = 4, verbose = FALSE)
+cat("ASV（例の配列）：", ncol(st), "\n")
+s16 <- file.path(root, "ref/silva_138.2/silva_nr99_v138.2_toGenus_trainset.fa.gz")
+tx <- assignTaxonomy(st[, 1:min(5, ncol(st)), drop = FALSE], s16, multithread = 4, verbose = FALSE)
+cat("SILVA 138.2 で分類が動いた：", nrow(tx), "配列・列", paste(colnames(tx), collapse = ","), "\n")
+its <- file.path(root, "ref/unite_10.2_fungi/unite_10.2_dynamic_toGenus.fa")
+tx2 <- assignTaxonomy(st[, 1:2, drop = FALSE], its, multithread = 4, verbose = FALSE)
+cat("UNITE 10.2（属で切った物）の分類が動いた：", nrow(tx2), "配列・列", paste(colnames(tx2), collapse = ","), "\n")
+cat(sprintf("自己点検の時間 %.1f 分\n", as.numeric(difftime(Sys.time(), t0, units = "mins"))))

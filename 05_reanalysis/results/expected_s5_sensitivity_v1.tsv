@@ -1,0 +1,10 @@
+id	reading	ratio	treat_arm_ja	control_arm_ja	end_ja	n_treat	n_control	diff	p	p_holm
+Q3-2	A_main_unit_is_tank	B1	PE（P. membranifaciens 接種）	PB（自然発酵・FSN 2025 の対照）	48	1	1	0.2014		
+Q3-2	A_main_unit_is_tank	B1	LE（L. plantarum 接種）	LB（自然発酵・LWT 2025 の対照）	36	1	1	3.0834		
+Q3-2	B_sensitivity_unit_is_run	B1	PE（P. membranifaciens 接種）	PB（自然発酵・FSN 2025 の対照）	48	3	3	0.2014	0.6755	0.6755
+Q3-2	B_sensitivity_unit_is_run	B1	LE（L. plantarum 接種）	LB（自然発酵・LWT 2025 の対照）	36	3	3	3.0834	0.0002407	0.0004814
+Q3-1	main_outcome	B1	IW（接種）	SW（自然発酵・対照）	100	3	3	0.4806	0.2363	0.2363
+Q3-1	sensitivity_outcome_B2	B2	IW（接種）	SW（自然発酵・対照）	100	3	3	-0.0295	0.9757	0.9757
+Q3-1	sensitivity_outcome_B3	B3	IW（接種）	SW（自然発酵・対照）	100	3	3	0.1536	0.1132	0.1132
+Q3-1	sensitivity_outcome_F1	F1	IW（接種）	SW（自然発酵・対照）	100	3	3	1.9536	0.02024	0.02024
+Q3-1	sensitivity_outcome_F2	F2	IW（接種）	SW（自然発酵・対照）	100	3	3	0.9198	0.3499	0.3499

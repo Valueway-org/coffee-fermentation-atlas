@@ -1,0 +1,12 @@
+id	study	what	main_ratio	marker	bioproject	region_dir
+Q3-1	S02_PRJEB67468	starter (inoculum as a whole)	B1	16S	PRJEB67468	16S-V4
+Q3-1	S02_PRJEB67468	starter (inoculum as a whole)	B1	ITS	PRJEB67468	ITS1
+Q3-2	S07_YAU_enhanced	starter (inoculum liquid)	B1	16S	PRJNA1088924	16S-V5V7
+Q3-2	S07_YAU_enhanced	starter (inoculum liquid)	B1	ITS	PRJNA1089065	ITS1
+Q3-3	Q3a_PRJNA1267765_Arara	starter (S. cerevisiae, 2x2x2)	B1	16S	PRJNA1267765	16S-V3V4
+Q3-3	Q3a_PRJNA1267765_Arara	starter (S. cerevisiae, 2x2x2)	B1	ITS	PRJNA1267765	ITS1
+Q3-4	Q3b_PRJNA1031157_UFV	temperature (carbonic maceration)	F1	ITS	PRJNA1031157	ITS1
+Q3-5	S01_Cesar	with / without water (observational, across farms)	B1	16S	PRJNA977378	16S-V3V4
+Q3-5	S01_Cesar	with / without water (observational, across farms)	B1	ITS	PRJNA977712	ITS2
+Q2-1	S05_Nanegal2014	drying time series (descriptive)	B1	16S	PRJEB14106	混在_16S-V4_ITS1_16S
+Q2-1	S05_Nanegal2014	drying time series (descriptive)	B1	ITS	PRJEB14106	混在_16S-V4_ITS1_ITS

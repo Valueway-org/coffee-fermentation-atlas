@@ -1,0 +1,217 @@
+study	lab	ratio	ref	ref_role	end_role	version	judgment	size	ci95	units
+S01_Cesar	Cenicafé	B1	silva138.2	main	end	main	up	1.216736	0.6057 to 1.8278	20
+S01_Cesar	Cenicafé	B1	silva138.2	main	end	excl_one_sided_zero	up	1.216736	0.6057 to 1.8278	20
+S01_Cesar	Cenicafé	B1	gtdb_r220	secondary	end	main	up	1.234586	0.6302 to 1.8390	20
+S01_Cesar	Cenicafé	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	1.234586	0.6302 to 1.8390	20
+S01_Cesar	Cenicafé	B2	silva138.2	main	end	main	down	-0.018623	-0.9472 to 0.9100	20
+S01_Cesar	Cenicafé	B2	silva138.2	main	end	excl_one_sided_zero	down	-0.018623	-0.9472 to 0.9100	20
+S01_Cesar	Cenicafé	B2	gtdb_r220	secondary	end	main	down	-0.018485	-0.9470 to 0.9100	20
+S01_Cesar	Cenicafé	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down	-0.018485	-0.9470 to 0.9100	20
+S01_Cesar	Cenicafé	B3	silva138.2	main	end	main	up	0.216806	-0.8573 to 1.2909	20
+S01_Cesar	Cenicafé	B3	silva138.2	main	end	excl_one_sided_zero	up	0.216806	-0.8573 to 1.2909	20
+S01_Cesar	Cenicafé	B3	gtdb_r220	secondary	end	main	up	0.225434	-0.8578 to 1.3087	20
+S01_Cesar	Cenicafé	B3	gtdb_r220	secondary	end	excl_one_sided_zero	up	0.225434	-0.8578 to 1.3087	20
+S01_Cesar	Cenicafé	F1	unite10.2	main	end	main	up	1.604065	0.9126 to 2.2955	20
+S01_Cesar	Cenicafé	F1	unite10.2	main	end	excl_one_sided_zero	up	1.604065	0.9126 to 2.2955	20
+S01_Cesar	Cenicafé	F2	unite10.2	main	end	main	down	-0.790688	-1.4115 to -0.1699	20
+S01_Cesar	Cenicafé	F2	unite10.2	main	end	excl_one_sided_zero	down	-0.552772	-1.1508 to 0.0452	17
+S02_PRJEB67468	Cenicafé	B1	silva138.2	main	end	main	up	2.913607		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B1	silva138.2	main	end	excl_one_sided_zero	up	2.913607		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B1	silva138.2	main	end	middle_layer_only	up	2.267823		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B1	gtdb_r220	secondary	end	main	up	2.901563		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	2.901563		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B1	gtdb_r220	secondary	end	middle_layer_only	up	2.257812		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B2	silva138.2	main	end	main	down	-2.320520		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B2	silva138.2	main	end	excl_one_sided_zero	down	-2.320520		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B2	silva138.2	main	end	middle_layer_only	down	-2.017463		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B2	gtdb_r220	secondary	end	main	down	-2.320520		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down	-2.320520		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B2	gtdb_r220	secondary	end	middle_layer_only	down	-2.017463		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B3	silva138.2	main	end	main	down	-1.046880		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B3	silva138.2	main	end	excl_one_sided_zero	down	-1.046880		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B3	silva138.2	main	end	middle_layer_only	down	-1.044409		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B3	gtdb_r220	secondary	end	main	down	-1.123015		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B3	gtdb_r220	secondary	end	excl_one_sided_zero	down	-1.123015		start 3 / end 3
+S02_PRJEB67468	Cenicafé	B3	gtdb_r220	secondary	end	middle_layer_only	down	-1.269420		start 3 / end 3
+S02_PRJEB67468	Cenicafé	F1	unite10.2	main	end	main	up	1.670615		start 3 / end 3
+S02_PRJEB67468	Cenicafé	F1	unite10.2	main	end	excl_one_sided_zero	up	1.670615		start 3 / end 3
+S02_PRJEB67468	Cenicafé	F1	unite10.2	main	end	middle_layer_only	up	1.841942		start 3 / end 3
+S02_PRJEB67468	Cenicafé	F2	unite10.2	main	end	main	down	-0.321957		start 3 / end 3
+S02_PRJEB67468	Cenicafé	F2	unite10.2	main	end	excl_one_sided_zero	down	-0.321957		start 3 / end 3
+S02_PRJEB67468	Cenicafé	F2	unite10.2	main	end	middle_layer_only	down	-0.386483		start 3 / end 3
+S03_Nanegal2015	VUB+Nestlé	B1	silva138.2	main	end	main	up	2.203845		1
+S03_Nanegal2015	VUB+Nestlé	B1	silva138.2	main	end	excl_one_sided_zero	up	2.203845		1
+S03_Nanegal2015	VUB+Nestlé	B1	silva138.2	main	alt_end	main	up	0.263725		1
+S03_Nanegal2015	VUB+Nestlé	B1	silva138.2	main	alt_end	excl_one_sided_zero	up	0.263725		1
+S03_Nanegal2015	VUB+Nestlé	B1	gtdb_r220	secondary	end	main	up	2.202265		1
+S03_Nanegal2015	VUB+Nestlé	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	2.202265		1
+S03_Nanegal2015	VUB+Nestlé	B1	gtdb_r220	secondary	alt_end	main	up	0.265393		1
+S03_Nanegal2015	VUB+Nestlé	B1	gtdb_r220	secondary	alt_end	excl_one_sided_zero	up	0.265393		1
+S03_Nanegal2015	VUB+Nestlé	B2	silva138.2	main	end	main	down	-2.990512		1
+S03_Nanegal2015	VUB+Nestlé	B2	silva138.2	main	end	excl_one_sided_zero	down	-2.990512		1
+S03_Nanegal2015	VUB+Nestlé	B2	silva138.2	main	alt_end	main	down	-0.604058		1
+S03_Nanegal2015	VUB+Nestlé	B2	silva138.2	main	alt_end	excl_one_sided_zero	down	-0.604058		1
+S03_Nanegal2015	VUB+Nestlé	B2	gtdb_r220	secondary	end	main	down	-2.990512		1
+S03_Nanegal2015	VUB+Nestlé	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down	-2.990512		1
+S03_Nanegal2015	VUB+Nestlé	B2	gtdb_r220	secondary	alt_end	main	down	-0.604058		1
+S03_Nanegal2015	VUB+Nestlé	B2	gtdb_r220	secondary	alt_end	excl_one_sided_zero	down	-0.604058		1
+S03_Nanegal2015	VUB+Nestlé	B3	silva138.2	main	end	main	down	-4.736286		1
+S03_Nanegal2015	VUB+Nestlé	B3	silva138.2	main	end	excl_one_sided_zero	down	-4.736286		1
+S03_Nanegal2015	VUB+Nestlé	B3	silva138.2	main	alt_end	main	down	-1.411621		1
+S03_Nanegal2015	VUB+Nestlé	B3	silva138.2	main	alt_end	excl_one_sided_zero	down	-1.411621		1
+S03_Nanegal2015	VUB+Nestlé	B3	gtdb_r220	secondary	end	main	down	-4.895290		1
+S03_Nanegal2015	VUB+Nestlé	B3	gtdb_r220	secondary	end	excl_one_sided_zero	down	-4.895290		1
+S03_Nanegal2015	VUB+Nestlé	B3	gtdb_r220	secondary	alt_end	main	down	-1.440069		1
+S03_Nanegal2015	VUB+Nestlé	B3	gtdb_r220	secondary	alt_end	excl_one_sided_zero	down	-1.440069		1
+S03_Nanegal2015	VUB+Nestlé	F1	unite10.2	main	end	main	up	0.560357		1
+S03_Nanegal2015	VUB+Nestlé	F1	unite10.2	main	end	excl_one_sided_zero	up	0.560357		1
+S03_Nanegal2015	VUB+Nestlé	F1	unite10.2	main	alt_end	main	up	0.413684		1
+S03_Nanegal2015	VUB+Nestlé	F1	unite10.2	main	alt_end	excl_one_sided_zero	up	0.413684		1
+S03_Nanegal2015	VUB+Nestlé	F2	unite10.2	main	end	main	up	2.504561		1
+S03_Nanegal2015	VUB+Nestlé	F2	unite10.2	main	end	excl_one_sided_zero	up	2.504561		1
+S03_Nanegal2015	VUB+Nestlé	F2	unite10.2	main	alt_end	main	up	2.953368		1
+S03_Nanegal2015	VUB+Nestlé	F2	unite10.2	main	alt_end	excl_one_sided_zero	up	2.953368		1
+S04_Zhang_Yunnan	VUB+Nestlé	B1	silva138.2	main	end	main	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B1	silva138.2	main	end	excl_one_sided_zero	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B1	silva138.2	main	alt_end	main	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B1	silva138.2	main	alt_end	excl_one_sided_zero	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B1	gtdb_r220	secondary	end	main	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B1	gtdb_r220	secondary	alt_end	main	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B1	gtdb_r220	secondary	alt_end	excl_one_sided_zero	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B2	silva138.2	main	end	main	down			4
+S04_Zhang_Yunnan	VUB+Nestlé	B2	silva138.2	main	end	excl_one_sided_zero	down			3
+S04_Zhang_Yunnan	VUB+Nestlé	B2	silva138.2	main	alt_end	main	down			4
+S04_Zhang_Yunnan	VUB+Nestlé	B2	silva138.2	main	alt_end	excl_one_sided_zero	down			4
+S04_Zhang_Yunnan	VUB+Nestlé	B2	gtdb_r220	secondary	end	main	down			4
+S04_Zhang_Yunnan	VUB+Nestlé	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down			3
+S04_Zhang_Yunnan	VUB+Nestlé	B2	gtdb_r220	secondary	alt_end	main	down			4
+S04_Zhang_Yunnan	VUB+Nestlé	B2	gtdb_r220	secondary	alt_end	excl_one_sided_zero	down			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	silva138.2	main	end	main	split			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	silva138.2	main	end	excl_one_sided_zero	split			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	silva138.2	main	alt_end	main	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	silva138.2	main	alt_end	excl_one_sided_zero	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	gtdb_r220	secondary	end	main	split			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	gtdb_r220	secondary	end	excl_one_sided_zero	split			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	gtdb_r220	secondary	alt_end	main	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	B3	gtdb_r220	secondary	alt_end	excl_one_sided_zero	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	F1	unite10.2	main	end	main	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	F1	unite10.2	main	end	excl_one_sided_zero	up			4
+S04_Zhang_Yunnan	VUB+Nestlé	F1	unite10.2	main	alt_end	main	split			4
+S04_Zhang_Yunnan	VUB+Nestlé	F1	unite10.2	main	alt_end	excl_one_sided_zero	split			4
+S04_Zhang_Yunnan	VUB+Nestlé	F2	unite10.2	main	end	main	down			4
+S04_Zhang_Yunnan	VUB+Nestlé	F2	unite10.2	main	end	excl_one_sided_zero	no_direction			0
+S04_Zhang_Yunnan	VUB+Nestlé	F2	unite10.2	main	alt_end	main	split			4
+S04_Zhang_Yunnan	VUB+Nestlé	F2	unite10.2	main	alt_end	excl_one_sided_zero	no_direction			0
+S05_Nanegal2014	VUB+Nestlé	B1	silva138.2	main	end	main	down	-0.308501		1
+S05_Nanegal2014	VUB+Nestlé	B1	silva138.2	main	end	excl_one_sided_zero	down	-0.308501		1
+S05_Nanegal2014	VUB+Nestlé	B1	silva138.2	main	alt_end	main	down	-0.515139		1
+S05_Nanegal2014	VUB+Nestlé	B1	silva138.2	main	alt_end	excl_one_sided_zero	down	-0.515139		1
+S05_Nanegal2014	VUB+Nestlé	B1	gtdb_r220	secondary	end	main	up	0.215338		1
+S05_Nanegal2014	VUB+Nestlé	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	0.215338		1
+S05_Nanegal2014	VUB+Nestlé	B1	gtdb_r220	secondary	alt_end	main	up	0.019048		1
+S05_Nanegal2014	VUB+Nestlé	B1	gtdb_r220	secondary	alt_end	excl_one_sided_zero	up	0.019048		1
+S05_Nanegal2014	VUB+Nestlé	B2	silva138.2	main	end	main	down	-2.885050		1
+S05_Nanegal2014	VUB+Nestlé	B2	silva138.2	main	end	excl_one_sided_zero	down	-2.885050		1
+S05_Nanegal2014	VUB+Nestlé	B2	silva138.2	main	alt_end	main	down	-2.237469		1
+S05_Nanegal2014	VUB+Nestlé	B2	silva138.2	main	alt_end	excl_one_sided_zero	down	-2.237469		1
+S05_Nanegal2014	VUB+Nestlé	B2	gtdb_r220	secondary	end	main	down	-2.885444		1
+S05_Nanegal2014	VUB+Nestlé	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down	-2.885444		1
+S05_Nanegal2014	VUB+Nestlé	B2	gtdb_r220	secondary	alt_end	main	down	-2.237469		1
+S05_Nanegal2014	VUB+Nestlé	B2	gtdb_r220	secondary	alt_end	excl_one_sided_zero	down	-2.237469		1
+S05_Nanegal2014	VUB+Nestlé	B3	silva138.2	main	end	main	down	-5.680677		1
+S05_Nanegal2014	VUB+Nestlé	B3	silva138.2	main	end	excl_one_sided_zero	down	-5.680677		1
+S05_Nanegal2014	VUB+Nestlé	B3	silva138.2	main	alt_end	main	down	-3.826899		1
+S05_Nanegal2014	VUB+Nestlé	B3	silva138.2	main	alt_end	excl_one_sided_zero	down	-3.826899		1
+S05_Nanegal2014	VUB+Nestlé	B3	gtdb_r220	secondary	end	main	down	-5.720180		1
+S05_Nanegal2014	VUB+Nestlé	B3	gtdb_r220	secondary	end	excl_one_sided_zero	down	-5.720180		1
+S05_Nanegal2014	VUB+Nestlé	B3	gtdb_r220	secondary	alt_end	main	down	-3.826899		1
+S05_Nanegal2014	VUB+Nestlé	B3	gtdb_r220	secondary	alt_end	excl_one_sided_zero	down	-3.826899		1
+S05_Nanegal2014	VUB+Nestlé	F1	unite10.2	main	end	main	up	0.781864		1
+S05_Nanegal2014	VUB+Nestlé	F1	unite10.2	main	end	excl_one_sided_zero	up	0.781864		1
+S05_Nanegal2014	VUB+Nestlé	F1	unite10.2	main	alt_end	main	up	0.831105		1
+S05_Nanegal2014	VUB+Nestlé	F1	unite10.2	main	alt_end	excl_one_sided_zero	up	0.831105		1
+S05_Nanegal2014	VUB+Nestlé	F2	unite10.2	main	end	main	not_measurable			0
+S05_Nanegal2014	VUB+Nestlé	F2	unite10.2	main	end	excl_one_sided_zero	not_measurable			0
+S05_Nanegal2014	VUB+Nestlé	F2	unite10.2	main	alt_end	main	not_measurable			0
+S05_Nanegal2014	VUB+Nestlé	F2	unite10.2	main	alt_end	excl_one_sided_zero	not_measurable			0
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B1	silva138.2	main	end	main	up	4.041675		start 3 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B1	silva138.2	main	end	excl_one_sided_zero	up	1.390319		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B1	gtdb_r220	secondary	end	main	up	4.039359		start 3 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	1.389935		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B2	silva138.2	main	end	main	down	-6.484195		start 3 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B2	silva138.2	main	end	excl_one_sided_zero	down	-1.232431		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B2	gtdb_r220	secondary	end	main	down	-6.481920		start 3 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down	-1.232431		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B3	silva138.2	main	end	main	up	7.553266		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B3	silva138.2	main	end	excl_one_sided_zero	up	7.553266		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B3	gtdb_r220	secondary	end	main	up	7.558900		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	B3	gtdb_r220	secondary	end	excl_one_sided_zero	up	7.558900		start 1 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	F1	unite10.2	main	end	main	down	-0.512560		start 3 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	F1	unite10.2	main	end	excl_one_sided_zero	down	-0.512560		start 3 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	F2	unite10.2	main	end	main	down	-3.193795		start 3 / end 3
+S06_Shen_washed	YAU-Kunming (Yunnan Agricultural University)	F2	unite10.2	main	end	excl_one_sided_zero	down	-3.193795		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B1	silva138.2	main	end	main	up	1.025796		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B1	silva138.2	main	end	excl_one_sided_zero	up	1.025796		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B1	gtdb_r220	secondary	end	main	up	1.022220		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	1.022220		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B2	silva138.2	main	end	main	down	-4.058953		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B2	silva138.2	main	end	excl_one_sided_zero	down	-4.058953		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B2	gtdb_r220	secondary	end	main	down	-4.058911		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down	-4.058911		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B3	silva138.2	main	end	main	up	4.012255		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B3	silva138.2	main	end	excl_one_sided_zero	up	4.075710		start 2 / end 2
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B3	gtdb_r220	secondary	end	main	up	4.012353		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	B3	gtdb_r220	secondary	end	excl_one_sided_zero	up	4.075857		start 2 / end 2
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	F1	unite10.2	main	end	main	up	1.443892		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	F1	unite10.2	main	end	excl_one_sided_zero	up	1.443892		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	F2	unite10.2	main	end	main	down	-1.330972		start 3 / end 3
+S07_YAU_enhanced	YAU-Kunming (Yunnan Agricultural University)	F2	unite10.2	main	end	excl_one_sided_zero	down	-1.330972		start 3 / end 3
+S08_UFPR_Mozambique	UFPR	B1	silva138.2	main	end	main	up	2.578474		1
+S08_UFPR_Mozambique	UFPR	B1	silva138.2	main	end	excl_one_sided_zero	up	2.578474		1
+S08_UFPR_Mozambique	UFPR	B1	gtdb_r220	secondary	end	main	up	2.577375		1
+S08_UFPR_Mozambique	UFPR	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	2.577375		1
+S08_UFPR_Mozambique	UFPR	B2	silva138.2	main	end	main	up	2.013240		1
+S08_UFPR_Mozambique	UFPR	B2	silva138.2	main	end	excl_one_sided_zero	up	2.013240		1
+S08_UFPR_Mozambique	UFPR	B2	gtdb_r220	secondary	end	main	up	2.013189		1
+S08_UFPR_Mozambique	UFPR	B2	gtdb_r220	secondary	end	excl_one_sided_zero	up	2.013189		1
+S08_UFPR_Mozambique	UFPR	B3	silva138.2	main	end	main	up	0.288194		1
+S08_UFPR_Mozambique	UFPR	B3	silva138.2	main	end	excl_one_sided_zero	up	0.288194		1
+S08_UFPR_Mozambique	UFPR	B3	gtdb_r220	secondary	end	main	up	0.323940		1
+S08_UFPR_Mozambique	UFPR	B3	gtdb_r220	secondary	end	excl_one_sided_zero	up	0.323940		1
+S08_UFPR_Mozambique	UFPR	F1	unite10.2	main	end	main	up	7.101959		1
+S08_UFPR_Mozambique	UFPR	F1	unite10.2	main	end	excl_one_sided_zero	up	7.101959		1
+S08_UFPR_Mozambique	UFPR	F2	unite10.2	main	end	main	down	-3.031333		1
+S08_UFPR_Mozambique	UFPR	F2	unite10.2	main	end	excl_one_sided_zero	down	-3.031333		1
+S09_PRJNA666881_Honduras	UFPR	B1	silva138.2	main	end	main	down	-0.642766		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B1	silva138.2	main	end	excl_one_sided_zero	down	-0.642766		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B1	gtdb_r220	secondary	end	main	down	-0.619871		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B1	gtdb_r220	secondary	end	excl_one_sided_zero	down	-0.619871		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B2	silva138.2	main	end	main	up	0.368134		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B2	silva138.2	main	end	excl_one_sided_zero	up	0.368134		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B2	gtdb_r220	secondary	end	main	up	0.367517		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B2	gtdb_r220	secondary	end	excl_one_sided_zero	up	0.367517		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B3	silva138.2	main	end	main	up	1.303665		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B3	silva138.2	main	end	excl_one_sided_zero	up	1.303665		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B3	gtdb_r220	secondary	end	main	up	1.299774		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	B3	gtdb_r220	secondary	end	excl_one_sided_zero	up	1.299774		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	F1	unite10.2	main	end	main	down	-1.231888		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	F1	unite10.2	main	end	excl_one_sided_zero	down	-1.231888		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	F2	unite10.2	main	end	main	down	-0.012883		start 1 / end 1
+S09_PRJNA666881_Honduras	UFPR	F2	unite10.2	main	end	excl_one_sided_zero	down	-0.012883		start 1 / end 1
+S10_PRJEB94051_Narino	single:PRJEB94051	B1	silva138.2	main	end	main	up	2.627907		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B1	silva138.2	main	end	excl_one_sided_zero	up	2.627907		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B1	gtdb_r220	secondary	end	main	up	2.628451		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B1	gtdb_r220	secondary	end	excl_one_sided_zero	up	2.628451		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B2	silva138.2	main	end	main	down	-1.926506		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B2	silva138.2	main	end	excl_one_sided_zero	down	-1.926506		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B2	gtdb_r220	secondary	end	main	down	-1.926519		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B2	gtdb_r220	secondary	end	excl_one_sided_zero	down	-1.926519		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B3	silva138.2	main	end	main	up	1.066117		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B3	silva138.2	main	end	excl_one_sided_zero	up	1.066117		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B3	gtdb_r220	secondary	end	main	up	1.066149		1
+S10_PRJEB94051_Narino	single:PRJEB94051	B3	gtdb_r220	secondary	end	excl_one_sided_zero	up	1.066149		1
+S10_PRJEB94051_Narino	single:PRJEB94051	F1	unite10.2	main	end	main	up	0.821506		1
+S10_PRJEB94051_Narino	single:PRJEB94051	F1	unite10.2	main	end	excl_one_sided_zero	up	0.821506		1
+S10_PRJEB94051_Narino	single:PRJEB94051	F2	unite10.2	main	end	main	up	0.143861		1
+S10_PRJEB94051_Narino	single:PRJEB94051	F2	unite10.2	main	end	excl_one_sided_zero	up	0.143861		1

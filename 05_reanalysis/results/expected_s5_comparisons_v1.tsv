@@ -1,0 +1,47 @@
+id	study	ratio	role	treat_arm_ja	control_arm_ja	end_ja	n_treat	n_control	diff	p	p_holm	grade
+Q3-1	S02_PRJEB67468	B1	main	IW（接種）	SW（自然発酵・対照）	100	3	3	0.4806	0.2363	0.2363	not_confirmed
+Q3-1	S02_PRJEB67468	B2	secondary	IW（接種）	SW（自然発酵・対照）	100	3	3	-0.0295	0.9757		descriptive_secondary
+Q3-1	S02_PRJEB67468	B3	secondary	IW（接種）	SW（自然発酵・対照）	100	3	3	0.1536	0.1132		descriptive_secondary
+Q3-1	S02_PRJEB67468	F1	secondary	IW（接種）	SW（自然発酵・対照）	100	3	3	1.9536	0.02024		descriptive_secondary
+Q3-1	S02_PRJEB67468	F2	secondary	IW（接種）	SW（自然発酵・対照）	100	3	3	0.9198	0.3499		descriptive_secondary
+Q3-2	S07_YAU_enhanced	B1	main	PE（P. membranifaciens 接種）	PB（自然発酵・FSN 2025 の対照）	48	1	1	0.2014			not_confirmed
+Q3-2	S07_YAU_enhanced	B2	secondary	PE（P. membranifaciens 接種）	PB（自然発酵・FSN 2025 の対照）	48	1	1	-0.6601			descriptive_secondary
+Q3-2	S07_YAU_enhanced	B3	secondary	PE（P. membranifaciens 接種）	PB（自然発酵・FSN 2025 の対照）	48	1	1	0.7576			descriptive_secondary
+Q3-2	S07_YAU_enhanced	F1	secondary	PE（P. membranifaciens 接種）	PB（自然発酵・FSN 2025 の対照）	48	1	1	-0.0723			descriptive_secondary
+Q3-2	S07_YAU_enhanced	F2	secondary	PE（P. membranifaciens 接種）	PB（自然発酵・FSN 2025 の対照）	48	1	1	4.8671			descriptive_secondary
+Q3-2	S07_YAU_enhanced	B1	main	LE（L. plantarum 接種）	LB（自然発酵・LWT 2025 の対照）	36	1	1	3.0834			not_confirmed
+Q3-2	S07_YAU_enhanced	B2	secondary	LE（L. plantarum 接種）	LB（自然発酵・LWT 2025 の対照）	36	1	1	-1.1367			descriptive_secondary
+Q3-2	S07_YAU_enhanced	B3	secondary	LE（L. plantarum 接種）	LB（自然発酵・LWT 2025 の対照）	36	1	1	-0.4564			descriptive_secondary
+Q3-2	S07_YAU_enhanced	F1	secondary	LE（L. plantarum 接種）	LB（自然発酵・LWT 2025 の対照）	36	1	1	-0.0267			descriptive_secondary
+Q3-2	S07_YAU_enhanced	F2	secondary	LE（L. plantarum 接種）	LB（自然発酵・LWT 2025 の対照）	36	1	1	-0.2568			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B1	main	固体・27℃・スターター	固体・27℃・自然	72	1	1	-0.1062			not_confirmed
+Q3-3	Q3a_PRJNA1267765_Arara	B2	secondary	固体・27℃・スターター	固体・27℃・自然	72	1	1	-0.3202			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B3	secondary	固体・27℃・スターター	固体・27℃・自然	72	1	1	-1.0853			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F1	secondary	固体・27℃・スターター	固体・27℃・自然	72	1	1	-0.1038			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F2	secondary	固体・27℃・スターター	固体・27℃・自然	72	1	1	1.1484			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B1	main	固体・温度制御なし・スターター	固体・温度制御なし・自然	72	1	1	-1.5852			not_confirmed
+Q3-3	Q3a_PRJNA1267765_Arara	B2	secondary	固体・温度制御なし・スターター	固体・温度制御なし・自然	72	1	1	-2.2505			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B3	secondary	固体・温度制御なし・スターター	固体・温度制御なし・自然	72	1	1	-0.3717			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F1	secondary	固体・温度制御なし・スターター	固体・温度制御なし・自然	72	1	1	-1.3400			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F2	secondary	固体・温度制御なし・スターター	固体・温度制御なし・自然	72	1	1	0.2682			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B1	main	水中・27℃・スターター	水中・27℃・自然	72	1	1	0.5261			not_confirmed
+Q3-3	Q3a_PRJNA1267765_Arara	B2	secondary	水中・27℃・スターター	水中・27℃・自然	72	1	1	-0.1019			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B3	secondary	水中・27℃・スターター	水中・27℃・自然	72	1	1	0.1827			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F1	secondary	水中・27℃・スターター	水中・27℃・自然	72	1	1	-1.0967			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F2	secondary	水中・27℃・スターター	水中・27℃・自然	72	1	1	-0.7827			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B1	main	水中・温度制御なし・スターター	水中・温度制御なし・自然	72	1	1	0.6571			not_confirmed
+Q3-3	Q3a_PRJNA1267765_Arara	B2	secondary	水中・温度制御なし・スターター	水中・温度制御なし・自然	72	1	1	-1.9737			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	B3	secondary	水中・温度制御なし・スターター	水中・温度制御なし・自然	72	1	1	-1.1519			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F1	secondary	水中・温度制御なし・スターター	水中・温度制御なし・自然	72	1	1	-1.1842			descriptive_secondary
+Q3-3	Q3a_PRJNA1267765_Arara	F2	secondary	水中・温度制御なし・スターター	水中・温度制御なし・自然	72	1	1	0.1677			descriptive_secondary
+Q3-4	Q3b_PRJNA1031157_UFV	F1	main	炭酸ガス浸漬 28℃	炭酸ガス浸漬 18℃	120	3	3	-1.1750	0.6447	0.7387	not_confirmed
+Q3-4	Q3b_PRJNA1031157_UFV	F2	secondary	炭酸ガス浸漬 28℃	炭酸ガス浸漬 18℃	120	3	3	0.0079	0.9945		descriptive_secondary
+Q3-4	Q3b_PRJNA1031157_UFV	F1	main	炭酸ガス浸漬 38℃	炭酸ガス浸漬 18℃	120	3	3	-3.0850	0.2609	0.7387	not_confirmed
+Q3-4	Q3b_PRJNA1031157_UFV	F2	secondary	炭酸ガス浸漬 38℃	炭酸ガス浸漬 18℃	120	3	3	2.5355	0.0712		descriptive_secondary
+Q3-4	Q3b_PRJNA1031157_UFV	F1	main	炭酸ガス浸漬 38℃	炭酸ガス浸漬 28℃	120	3	3	-1.9101	0.2462	0.7387	not_confirmed
+Q3-4	Q3b_PRJNA1031157_UFV	F2	secondary	炭酸ガス浸漬 38℃	炭酸ガス浸漬 28℃	120	3	3	2.5276	0.1207		descriptive_secondary
+Q3-5	S01_Cesar	B1	main	水あり	水なし	農園の最後	10	10	0.9669	0.09887	0.09887	not_confirmed
+Q3-5	S01_Cesar	B2	secondary	水あり	水なし	農園の最後	10	10	-2.0234	0.01851		descriptive_secondary
+Q3-5	S01_Cesar	B3	secondary	水あり	水なし	農園の最後	10	10	1.6787	0.1102		descriptive_secondary
+Q3-5	S01_Cesar	F1	secondary	水あり	水なし	農園の最後	10	10	-0.0774	0.9105		descriptive_secondary
+Q3-5	S01_Cesar	F2	secondary	水あり	水なし	農園の最後	10	10	-0.5880	0.3385		descriptive_secondary

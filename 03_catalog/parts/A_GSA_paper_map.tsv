@@ -1,0 +1,2 @@
+bioproject	doi	pmid	title	year	fulltext	sample_alias_pattern	mapping_note
+PRJCA061024	10.3390/foods15081334	42073222	Comparative Microbiota and Metabolite Profiles of Undried and Dried Typica Luwak (Civet) Coffee Beans	2026	OA本文	TPKfresh<n>／TPKdry<n>（n＝ジャコウネコの個体 1〜7）	論文の Data Availability に BioProject PRJCA061024。GSA の CRA ページにも同じ DOI。fresh と dry は同じ個体の豆を 2 つに分けた対（§2.1）。本文は NCBI PMC（PMC13114948）から取得。Europe PMC の本文 API は 500 を返した

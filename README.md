@@ -1,0 +1,89 @@
+# AI agents annotate and audit processing methods in public coffee fermentation data
+
+**Author:** Toshimasa Yagi (八木俊匡), ORCID https://orcid.org/0009-0004-8763-0132  
+**Affiliation:** Value Way Inc. (株式会社 Value Way), Japan  
+**Contact:** contact@valueway.coffee, or an issue in this repository
+
+Code and curated inputs that build the **Coffee Fermentation Atlas v1** catalog (dataset on Hugging Face, planned address https://huggingface.co/datasets/valueway/coffee-fermentation-atlas, live from release) and run a uniform amplicon re-analysis of the public runs it lists. *Coffee Fermentation Atlas* is the name of the project. v1 consists of the catalog (dataset), the methods and re-analysis code (this repository), and the re-analysis results reported in the accompanying paper (in preparation); no map is included yet.
+
+- **Catalog**: 1,477 public sequencing runs (49 projects; INSDC, NGDC GSA, MG-RAST) of coffee fruit, mucilage, beans and fermentation water, each annotated with processing method, variety, altitude, farm, fermentation time, oxygen condition, temperature and additives, with a source (DOI + section, or metadata field) and a confidence label. In v1, 262 filled cells (254 in the core set) lack a source pointer, a confidence label or both; the dataset card counts them by variable. Coordinates are not masked, and we collected none in the field. Most are copied from the source archive record (INSDC, NGDC GSA or MG-RAST), but not all: of 1,054 runs with coordinates, 852 match the archive record exactly, 40 were copied from it with fewer decimal places, and 162 had none in the archive and were filled from the source paper. The column `lat_lon_src` in the dataset says which (`archive`, `archive_rounded`, `paper`). Farm names come from the cited papers or archive records (`farm_src`); the link of a run to a farm is sometimes our inference (`farm_conf = inferred`).
+- **Re-analysis pipeline**: download → primer/region check → cutadapt → DADA2 → genus tables, with one fixed set of rules for every study.
+
+The re-analysis results are part of v1 and are reported in the accompanying paper (in preparation). This repository holds the code and the input tables of the re-analysis (`05_reanalysis/`). The paper's direction table and within-study comparisons can be re-counted from released files only: `05_reanalysis/results/` holds the per-sample read counts for each ratio, the counting rules and the expected outputs, and `R01_recount_v1.py` re-counts them (see `REPRODUCE.md`, section D). ASV tables and genus profiles are not released; they are regenerated from the raw reads with the pipeline.
+
+## Repository layout
+
+Directory and file names are in English. The contents of the tables (column names and values) are still partly in Japanese in v1.
+
+| Path | What |
+|---|---|
+| `03_catalog/` | catalog build |
+| `03_catalog/scripts/s01…s16_*.py` | search public databases and download run/BioSample metadata (read-only GET) → `10_target_projects_v1.tsv`, `raw/A_runs_all.tsv` |
+| `03_catalog/parts/D1…D6_catalog.tsv`, `*_paper_map.tsv` | per-study curated tables (the 7 variables read from papers), and BioProject ↔ paper tables |
+| `03_catalog/parts/E_work/judged_v1.tsv` | verdicts of the sampled audit (worker agents of the same model family as the annotators, not an independent model), applied by `F_merge.py`. Its `value`, `src`, `conf` and `notes` are the values as they were at the audit, before correction (for example the earlier wording "no fermentation" for the control T25 of PRJNA1267765), except where quotations were removed |
+| `03_catalog/scripts/F_merge.py` | **merges everything into the catalog** → `public_data_catalog_v1.tsv` (one row per run) and `paper_map_v1.tsv` (BioProject ↔ paper) |
+| `03_catalog/scripts/G_dataset_view.py` | writes the English-labelled dataset tables (`runs`, `papers`, `variety_map`, `curation_notes_ja`) from the rebuilt catalog and checks them against the released dataset (`REPRODUCE.md`, A2) |
+| `03_catalog/scripts/D5_10_flavor.py`, `D5_11_flavor_913882.py` | flavor tables from paper tables (need the papers' supplementary files, not included; `D5_10_flavor.py` also imports an internal module, not included, so it does not run as released and is kept to show the transcription). `D5_10_flavor.py` contains the cup descriptors of Supplementary Table S10 of doi:10.3390/foods13060839 (CC BY 4.0, attribution in the file); these are the authors' text and are not in the released dataset |
+| `03_catalog/scripts/b04_variety_map.py` | variety normalization against the World Coffee Research catalog |
+| `02_plan/01_variety_map_v1.tsv` | variety map read by `F_merge.py` (links to the WCR variety page in `wcr_url`; WCR descriptions are not copied) |
+| `05_reanalysis/` | re-analysis |
+| `05_reanalysis/scripts/DL_*.py` | download FASTQ from ENA/SRA, read primers in ~2,000 reads per run, split runs that mix 16S and ITS |
+| `05_reanalysis/scripts/P*.py`, `P*.R` | environment, reference DBs, input checks, DADA2 pipeline, genus tables |
+| `05_reanalysis/00_download_list_v1.tsv` | download manifest (layout single/paired) |
+| `05_reanalysis/02_region_calls_all_runs_v1.tsv` | primer hits per run (region decision) |
+| `05_reanalysis/04_mixed_run_split_v1.tsv` | 16S/ITS read counts for mixed runs |
+| `05_reanalysis/10_unit_table_v1.3.tsv` | replicate units (tank, lot, batch, layer) per run |
+| `05_reanalysis/ref/00_reference_db_versions.tsv` | versions and sha256 of SILVA 138.2, GTDB r220, UNITE 10.2 |
+| `05_reanalysis/env/*_explicit.txt` | exact conda environments |
+| `05_reanalysis/results/` | per-sample read counts behind the paper's ratios, counting rules, expected outputs of the direction table and within-study comparisons |
+| `05_reanalysis/scripts/R00_ratio_counts_v1.py`, `R01_recount_v1.py` | ASV + taxonomy tables → read counts (R00); read counts → the paper's direction table and within-study comparisons, checked against the expected outputs (R01) |
+| `LICENSE`, `LICENSE-DATA.md` | licence of the code (Apache-2.0) and terms of the data files |
+| `MANIFEST.sha256` | sha256 of every file in this repository |
+
+Code comments are in Japanese; this README, `REPRODUCE.md` and `ENVIRONMENT.md` are in English. Some comments begin with a short label for the step of the work they belong to (pipeline, review, planning); the labels carry no meaning for reuse.
+
+Directory and file names were translated from Japanese after the catalog was built. Some code comments still cite the earlier Japanese file names (the free-text notes in the tables were changed on 2026-12-20 to name the English files, or to say that a file is an internal record that is not included): `02_計画/` = `02_plan/`, `03_目録/` = `03_catalog/`, `05_再解析/` = `05_reanalysis/`, `*_目録.tsv` = `*_catalog.tsv`, `*_論文対応.tsv` = `*_paper_map.tsv`, `公開データ目録_v1.tsv` = `public_data_catalog_v1.tsv`, `02_領域の決め_全run_v1.tsv` = `02_region_calls_all_runs_v1.tsv`, `04_混在の分け_v1.tsv` = `04_mixed_run_split_v1.tsv`, `10_単位の表_v1*.tsv` = `10_unit_table_v1*.tsv`. The rename did not change any table content. The catalog's sha256 has changed since, with the edits listed in `REPRODUCE.md` (A2); the current value is given there.
+
+Some code comments and free-text `notes` in the tables cite internal working records by path. These records are **not part of this release**: the re-analysis plan and its amendment log, review records, curation memos, working copies of papers and supplementary files, run logs, intermediate outputs (`05_reanalysis/out/…`), earlier versions of the unit table (`10_unit_table_v1.tsv` to `v1.2`), and cached downloads under `raw/` other than `raw/A_runs_*.tsv`. Code comments mark them as "internal record, not included". What the paper reports from them (the amendments, the audit and the review) is described in the paper itself. Such path citations in the `notes` inside the tables, and in the strings that `F_merge.py` writes into the catalog's `notes`, were replaced by public file names or by "internal record, not included" (`REPRODUCE.md`, A2).
+
+## Quick start
+
+See `REPRODUCE.md`. In short:
+
+```bash
+# run every command from the repository root
+# 1. Rebuild the catalog from the curated inputs (no network; Python ≥3.10 standard library only)
+(cd 03_catalog && python3 -I scripts/F_merge.py)
+shasum -a 256 03_catalog/public_data_catalog_v1.tsv   # expect f02618ee4e9c3579…
+
+# 2. Re-count the paper's direction table and within-study comparisons (no network; seconds)
+python3 -I 05_reanalysis/scripts/R01_recount_v1.py   # ends with "OK: all re-counted values match …"
+
+# 3. Re-analysis environment (micromamba; no Homebrew needed)
+bash 05_reanalysis/scripts/P01c_setup_env_v2.sh
+```
+
+## License
+
+Code: Apache-2.0 (see `LICENSE`).
+
+Data: see `LICENSE-DATA.md`. In short:
+
+- **What we made** (curated annotations, `*_src`/`*_conf` columns, verdicts, BioProject ↔ paper tables, the variety map, region calls, unit table, summaries): CC BY 4.0.
+- **Copies of public archive metadata** (INSDC: NCBI/ENA/DDBJ; NGDC GSA; MG-RAST), e.g. accessions, sample names, titles, BioSample attributes, file URLs and checksums, including `03_catalog/raw/A_runs_*.tsv` and `05_reanalysis/00_download_list_v1.tsv`: these are copies of public records and remain under the terms of the source archive. They are not relicensed by us. `LICENSE-DATA.md` lists the archive pages we read.
+- Variety descriptions from World Coffee Research are not redistributed; see the WCR page linked in `wcr_url`.
+- Reference databases are not redistributed; `P02_fetch_refs.py` downloads them from their publishers under their own licenses.
+
+## Citation
+
+Please cite the dataset, this repository, the paper, and the original studies listed in the catalog's `papers` table.
+
+- Repository: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (code), version 1.0.0. Value Way Inc. https://github.com/Valueway-org/coffee-fermentation-atlas
+- Dataset: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (dataset). Value Way Inc. https://huggingface.co/datasets/valueway/coffee-fermentation-atlas (planned address; live from release)
+- Paper: preprint in preparation; the link will be added when it is posted
+
+GitHub's "Cite this repository" button uses `CITATION.cff`.
+
+## Use of AI
+
+The analyses were carried out using Claude, an AI model developed by Anthropic, through Claude Code: searching archives, reading papers, building and auditing the catalog, re-analysis and drafting. Other models were used as checks: glm-5.3-flash as a second reader of 29 papers (its readings only flagged rows for re-checking), and models run through Codex for independent review of the results, the paper and these files. Anthropic was not involved in the design, analysis, interpretation or writing of this study and did not provide funding. The author is responsible for the design, decisions and text.

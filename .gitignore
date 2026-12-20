@@ -1,0 +1,6 @@
+# outputs of 03_catalog/scripts/F_merge.py (rebuild with REPRODUCE.md step A)
+03_catalog/public_data_catalog_v1.tsv
+03_catalog/paper_map_v1.tsv
+03_catalog/F_work/
+__pycache__/
+03_catalog/dataset_view/
