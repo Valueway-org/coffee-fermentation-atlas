@@ -18,7 +18,8 @@ Rules re-implemented here (same constants as the analysis code used for the pape
     use mean(end units) - mean(start units); a paired study with several units is 'split' if units disagree in sign;
   - S01_Cesar (20 farms) also gets a 95% t-interval of the mean change;
   - a laboratory is 'split' if its studies disagree; laboratories are counted, no sign test.
-  - within-study comparisons: Welch t-test on unit means at the pre-set end time; Holm correction over the main
+  - within-study comparisons: two-sided Welch t-test on unit means at the pre-set end time, except Q3-5 (with vs
+    without added water), which tests each farm's change from 0 h to its last sampling; Holm correction over the main
     outcome of each study only.
 Usage: python3 -I 05_reanalysis/scripts/R01_recount_v1.py   (run from the repository root)
 """

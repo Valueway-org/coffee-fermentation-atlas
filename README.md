@@ -9,7 +9,7 @@ Code and curated inputs that build the **Coffee Fermentation Atlas v1** catalog 
 - **Catalog**: 1,477 public sequencing runs (49 projects; INSDC, NGDC GSA, MG-RAST) of coffee fruit, mucilage, beans and fermentation water, each annotated with processing method, variety, altitude, farm, fermentation time, oxygen condition, temperature and additives, with a source (DOI + section, or metadata field) and a confidence label. In v1, 262 filled cells (254 in the core set) lack a source pointer, a confidence label or both; the dataset card counts them by variable. Coordinates are not masked, and we collected none in the field. Most are copied from the source archive record (INSDC, NGDC GSA or MG-RAST), but not all: of 1,054 runs with coordinates, 852 match the archive record exactly, 40 were copied from it with fewer decimal places, and 162 had none in the archive and were filled from the source paper. The column `lat_lon_src` in the dataset says which (`archive`, `archive_rounded`, `paper`). Farm names come from the cited papers or archive records (`farm_src`); the link of a run to a farm is sometimes our inference (`farm_conf = inferred`).
 - **Re-analysis pipeline**: download → primer/region check → cutadapt → DADA2 → genus tables, with one fixed set of rules for every study.
 
-The re-analysis results are part of v1 and are reported in the accompanying paper (in preparation). This repository holds the code and the input tables of the re-analysis (`05_reanalysis/`). The paper's direction table and within-study comparisons can be re-counted from released files only: `05_reanalysis/results/` holds the per-sample read counts for each ratio, the counting rules and the expected outputs, and `R01_recount_v1.py` re-counts them (see `REPRODUCE.md`, section D). ASV tables and genus profiles are not released; they are regenerated from the raw reads with the pipeline.
+The re-analysis results are part of v1 and are reported in the accompanying paper (in preparation). This repository holds the code and the input tables of the re-analysis (`05_reanalysis/`). The paper's direction table and within-study comparisons can be re-counted from released files only: `05_reanalysis/results/` holds the per-sample read counts for each ratio, the counting rules and the expected outputs, and `R01_recount_v1.py` re-counts them (see `REPRODUCE.md`, section D). The primary ratio in the paper (B1) is the log ratio of Lactobacillales reads to reads in eight Enterobacterales families of SILVA 138.2, not to all Enterobacterales reads: reads without a family assignment are left out, as fixed before taxonomic assignment. With this definition B1 rose in 3 laboratories, fell in 0 and split in 2. In a sensitivity calculation added after the results were seen, counting the reads without a family in the denominator gives 4, 0 and 1, because one study (PRJEB14106; such reads are 42.3% of Enterobacterales reads in its start sample and 2.6% in its end sample) changes sign (−0.309 to +0.215). ASV tables and genus profiles are not released; they are regenerated from the raw reads with the pipeline.
 
 ## Repository layout
 
@@ -38,6 +38,7 @@ Directory and file names are in English. The contents of the tables (column name
 | `05_reanalysis/results/` | per-sample read counts behind the paper's ratios, counting rules, expected outputs of the direction table and within-study comparisons |
 | `05_reanalysis/scripts/R00_ratio_counts_v1.py`, `R01_recount_v1.py` | ASV + taxonomy tables → read counts (R00); read counts → the paper's direction table and within-study comparisons, checked against the expected outputs (R01) |
 | `LICENSE`, `LICENSE-DATA.md` | licence of the code (Apache-2.0) and terms of the data files |
+| `CHANGELOG.md` | what changed between versions |
 | `MANIFEST.sha256` | sha256 of every file in this repository |
 
 Code comments are in Japanese; this README, `REPRODUCE.md` and `ENVIRONMENT.md` are in English. Some comments begin with a short label for the step of the work they belong to (pipeline, review, planning); the labels carry no meaning for reuse.
@@ -54,7 +55,7 @@ See `REPRODUCE.md`. In short:
 # run every command from the repository root
 # 1. Rebuild the catalog from the curated inputs (no network; Python ≥3.10 standard library only)
 (cd 03_catalog && python3 -I scripts/F_merge.py)
-shasum -a 256 03_catalog/public_data_catalog_v1.tsv   # expect f02618ee4e9c3579…
+shasum -a 256 03_catalog/public_data_catalog_v1.tsv   # expect dea198de4c49e4fb…
 
 # 2. Re-count the paper's direction table and within-study comparisons (no network; seconds)
 python3 -I 05_reanalysis/scripts/R01_recount_v1.py   # ends with "OK: all re-counted values match …"
@@ -78,7 +79,7 @@ Data: see `LICENSE-DATA.md`. In short:
 
 Please cite the dataset, this repository, the paper, and the original studies listed in the catalog's `papers` table.
 
-- Repository: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (code), version 1.0.0. Value Way Inc. https://github.com/Valueway-org/coffee-fermentation-atlas
+- Repository: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (code), version 1.0.1. Value Way Inc. https://github.com/Valueway-org/coffee-fermentation-atlas
 - Dataset: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (dataset). Value Way Inc. https://huggingface.co/datasets/valueway/coffee-fermentation-atlas (planned address; live from release)
 - Paper: preprint in preparation; the link will be added when it is posted
 

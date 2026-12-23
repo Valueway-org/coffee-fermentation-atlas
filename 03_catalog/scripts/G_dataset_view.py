@@ -25,8 +25,8 @@ CAT = os.path.dirname(HERE)                           # 03_catalog
 PLAN = os.path.join(os.path.dirname(CAT), '02_plan')
 HF = os.path.join(CAT, 'dataset_view')
 DATASET_SHA = {
-    'runs.tsv': '7e847b0dd3976b1c8a6e42a411009f8a86dd108130aeeadf1c13251f51d61da1',
-    'curation_notes_ja.tsv': '7e958dbb088995e56b21ddc3d6566d438f06a007106074e04b07cd6613667208',
+    'runs.tsv': 'b438e79ed570d36ada74b1e5189c8c8a99c19ab56d70b0c5e9ada25920916dae',
+    'curation_notes_ja.tsv': 'ff711b6001ef311a4a68fa841069baca20731b97f0b3b673faed6bf42bf83331',
     'papers.tsv': '10139273bef4d5d3c576f44fe2458c165778d5dd839a177f10c41abaa371a671',
     'variety_map.tsv': 'e7ce9b0c001f66518538fb466bb1c98a345b5867c15acf2e224e863c57208c88',
 }
