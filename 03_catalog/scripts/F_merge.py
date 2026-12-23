@@ -819,6 +819,8 @@ def apply_marks(rows, log):
                     put(r, no, c, '推測', '論文がこのプロジェクトを名指ししない＝規則 4 と同じ')
         if p == 'PRJNA1379250' and r['variety_conf'] == '要旨のみ':
             put(r, 'V2', 'variety_conf', '推測', '論文がこのプロジェクトを名指ししない＝規則 4 と同じ')
+        if r['process_src'] and not r['process'] and not r['process_conf']:
+            put(r, 'P4', 'process_src', '', '精製法の値が空なので出どころも空にする。登録の文は process_raw に残る')
         m = re.search(r'表の確かさ (推測|メタデータ)）', n)
         if m and r['variety_conf'] == '本文':
             put(r, 'V1', 'variety_conf', m.group(1), '品種の対応表の確かさの方が弱い')

@@ -55,7 +55,7 @@ See `REPRODUCE.md`. In short:
 # run every command from the repository root
 # 1. Rebuild the catalog from the curated inputs (no network; Python ≥3.10 standard library only)
 (cd 03_catalog && python3 -I scripts/F_merge.py)
-shasum -a 256 03_catalog/public_data_catalog_v1.tsv   # expect 9debafaf8d5d142a…
+shasum -a 256 03_catalog/public_data_catalog_v1.tsv   # expect 11278706b8239c5b…
 
 # 2. Re-count the paper's direction table and within-study comparisons (no network; seconds)
 python3 -I 05_reanalysis/scripts/R01_recount_v1.py   # ends with "OK: all re-counted values match …"
