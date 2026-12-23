@@ -87,7 +87,7 @@ RE_IUPAC = {"A": "A", "C": "C", "G": "G", "T": "T", "R": "[AG]", "Y": "[CT]", "S
 
 def primer_rate(seqs, primer, work, tag):
     """v1.14：プライマーが読みの頭（プライマーの長さ＋10 塩基の中）にある読みの割合。プライマーの 3' 側 16 塩基を
-    IUPAC で完全一致で探す（役 DL の DL_primer.py と同じ形）。読みの途中の部位（例：V3V4 の読みの中の 515F）は数えない"""
+    IUPAC で完全一致で探す（DL_primer.py と同じ形）。読みの途中の部位（例：V3V4 の読みの中の 515F）は数えない"""
     if not seqs:
         return 0.0
     import re
@@ -126,7 +126,7 @@ def main():
                       if r["bioproject"] == bp and (r["region_std"] == region or ("--split" in sys.argv and r["region_std"].startswith("混在:")
                       and region in r["region_std"].split(":", 1)[1].split("+"))))  # v1.19：--split は目録で混在と直された run も
     raw = ROOT / "raw_fastq" / bp
-    use_split = "--split" in sys.argv  # v1.16b：役 DL が分けた split_fastq/<BP>/<run>_<界>_1/_2 に当てる（表は t2v2s_）
+    use_split = "--split" in sys.argv  # v1.16b：DL_04 が分けた split_fastq/<BP>/<run>_<界>_1/_2 に当てる（表は t2v2s_）
     if use_split:
         tag = "t2v2s"
     work = ROOT / "out" / bp / "t2v2_work"

@@ -233,17 +233,17 @@ def main():
     ap.add_argument("--settings", default=None, help="S2 で固定した設定の json（無い時は手順書 §3 の既定の規則）")
     ap.add_argument("--marker", choices=["16S", "ITS"], default=None, help="混在 run（region が 混在:…）の時にどちらを通すか")
     ap.add_argument("--out-suffix", default=None, help="結果の置き場に足す印（S2 の候補を分ける）")
-    ap.add_argument("--use-split", action="store_true", help="v1.16：役 DL が分けた run は split_fastq/<BP>/<run>_<界>_1/_2 を読む（ほかは raw）。分けた run は P06b --split の表（t2v2s_）で確かめる")
+    ap.add_argument("--use-split", action="store_true", help="v1.16：DL_04 が分けた run は split_fastq/<BP>/<run>_<界>_1/_2 を読む（ほかは raw）。分けた run は P06b --split の表（t2v2s_）で確かめる")
     ap.add_argument("--s1-runs", action="store_true", help="v1.18：S1 の始点終点の表 v1.1 で役が始点・終点・副終点・中間の run だけを流す（S4_ratios.py が領域を決める run と同じ）")
     a = ap.parse_args()
     if a.region.startswith("混在:"):
         if not a.marker:
-            sys.exit("混在 run は --marker 16S か ITS を付ける（役 DL が分けた split_fastq を使う）")
+            sys.exit("混在 run は --marker 16S か ITS を付ける（DL_04 が分けた split_fastq を使う）")
         marker = a.marker
     else:
         marker = "16S" if a.region.startswith("16S") else "ITS" if a.region.startswith("ITS") else None
     if marker is None:
-        sys.exit("領域が 16S か ITS でない（不明は先にプライマーで決める＝役 DL）：" + a.region)
+        sys.exit("領域が 16S か ITS でない（不明は先にプライマーで決める＝DL_03）：" + a.region)
 
     out = ROOT / "out" / a.bioproject / (a.region.replace(":", "_").replace("+", "_") + (f"_{marker}" if a.marker else ""))
     if a.out_suffix:  # v1.6：S2 の設定の候補ごとに別の置き場（例 out/<BP>/<region>__S2_C1/）
@@ -272,7 +272,7 @@ def main():
         if not runs:
             sys.exit("S1 の表に役のある run が無い")
     raw = ROOT / "raw_fastq" / a.bioproject
-    # 単／対は役 DL の取得の一覧（00_download_list_v1.tsv の layout）、無い run は ENA の filereport（P03 が置く）
+    # 単／対は取得の一覧（00_download_list_v1.tsv の layout）、無い run は ENA の filereport（P03 が置く）
     lay = {}
     with open(ROOT / "00_download_list_v1.tsv") as f:
         for r in csv.DictReader(f, delimiter="\t"):
@@ -350,7 +350,7 @@ def main():
 
     def FQ(r, n):
         """入力の置き場の約束（手順書 §2）。対＝<run>_1/_2。単＝<run>_1 か ENA の名のままの <run>.fastq.gz。
-        混在 run＝役 DL が分けた split_fastq/<bioproject>/<run>_<16S|ITS>_1/_2（DL_04 が _single を付けるのは、対のファイルもある run の単の読みだけ）。
+        混在 run＝DL_04 が分けた split_fastq/<bioproject>/<run>_<16S|ITS>_1/_2（DL_04 が _single を付けるのは、対のファイルもある run の単の読みだけ）。
         向きが入れ替わりの run は _1 と _2 を入れ替えて返す（v1.5）"""
         if r in swap:
             n = 3 - n

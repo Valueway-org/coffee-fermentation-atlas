@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """試し通しの fastq を ENA から取る（公開の read-only・HTTPS）。
 
-置き場の約束（役 DL と共通）：05_reanalysis/raw_fastq/<bioproject>/<run>_1.fastq.gz（対なら _2 も）。
-単のリードは ENA の名前のまま <run>.fastq.gz に置く（役 DL の置き方と同じ。P10 が _1 と両方を読む）。
+置き場の約束（DL_* の台本と共通）：05_reanalysis/raw_fastq/<bioproject>/<run>_1.fastq.gz（対なら _2 も）。
+単のリードは ENA の名前のまま <run>.fastq.gz に置く（DL_02_fetch.py の置き方と同じ。P10 が _1 と両方を読む）。
 md5 は ENA の filereport の値と照らす。既に有って md5 が合うファイルは取り直さない。
 使い方：python3 -I P03_fetch_fastq.py PRJEB67468 [並列数]
 出力：raw_fastq/<bioproject>/00_filereport.tsv（ENA の表）・00_download_log.tsv
@@ -58,7 +58,7 @@ def main():
     lines = rep.strip().split("\n")
     head = lines[0].split("\t")
     jobs = []
-    # 3 つ目の引数 --list：役 DL の取得の一覧（00_download_list_v1.tsv）に載る run だけを取る
+    # 3 つ目の引数 --list：取得の一覧（00_download_list_v1.tsv）に載る run だけを取る
     only = None
     if len(sys.argv) > 3 and sys.argv[3] == "--list":
         import csv
@@ -73,7 +73,7 @@ def main():
         run = r["run_accession"]
         for u, s in zip(urls, sums):
             base = u.rsplit("/", 1)[1]
-            # 単のリードも ENA の名のまま（<run>.fastq.gz）に置く＝役 DL の DL_02_fetch.py と同じ。P10 が両方を読む
+            # 単のリードも ENA の名のまま（<run>.fastq.gz）に置く＝DL_02_fetch.py と同じ。P10 が両方を読む
             jobs.append((run, "https://" + u, out / base, s))
 
     def one(job):

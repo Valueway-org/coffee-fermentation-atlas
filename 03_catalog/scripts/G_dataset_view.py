@@ -25,8 +25,8 @@ CAT = os.path.dirname(HERE)                           # 03_catalog
 PLAN = os.path.join(os.path.dirname(CAT), '02_plan')
 HF = os.path.join(CAT, 'dataset_view')
 DATASET_SHA = {
-    'runs.tsv': 'b438e79ed570d36ada74b1e5189c8c8a99c19ab56d70b0c5e9ada25920916dae',
-    'curation_notes_ja.tsv': '2f7cb0ab2906525e065ebb5187ed515eb62edd0e09857183e22d8ff4ebabf35b',
+    'runs.tsv': '342ff7148d57ac5b70b9ee63c5c68e9c8949ca1da5022e928f6c900afa794955',
+    'curation_notes_ja.tsv': '03f41cffa0c1a49157e93a4a837251d2c489b9dce4f9c775cbbc58319a1792e3',
     'papers.tsv': '10139273bef4d5d3c576f44fe2458c165778d5dd839a177f10c41abaa371a671',
     'variety_map.tsv': 'e7ce9b0c001f66518538fb466bb1c98a345b5867c15acf2e224e863c57208c88',
 }
@@ -174,7 +174,8 @@ def fmt_latlon(la, lo, nd):
 
 # ---------- 座標の出どころ（再レビュー 2・9、2026-12-20） ----------
 # lat_lon_src：archive＝登録（INSDC・NGDC GSA・MG-RAST の run の表 raw/A_runs_*.tsv）と文字まで同じ／
-#   archive_rounded＝登録の値を小数点以下の桁を減らして写した／changed＝どれでもない（今の表には 0 件）／paper＝登録の欄が空で、論文から補った（どの論文かは curation_notes_ja）
+#   archive_rounded＝登録の値を小数点以下の桁を減らして写した／inferred_same_project＝その試料の登録は読んでおらず、同じプロジェクトの別の試料と同じと推測した
+#   （PRJCA061024 の 12 run。raw/A_runs_gsa.tsv の _checked が「未確認」の行。国・場所・採取日も同じ推測）／changed＝どれでもない（今の表には 0 件）／paper＝登録の欄が空で、論文から補った（どの論文かは curation_notes_ja）
 # lat_lon_note：座標が run の農園の位置と違う、または違う恐れがあると分かっている行だけ（全部を照らしたのではない）
 REG = {}
 for f in ('A_runs_all.tsv', 'A_runs_gsa.tsv', 'A_runs_mgrast.tsv'):
@@ -187,7 +188,10 @@ def latlon_src(r):
     v = r['lat_lon'].strip()
     if not v:
         return ''
-    reg = (REG.get(r['run_accession'], {}).get('lat_lon') or '').strip()
+    a_ = REG.get(r['run_accession'], {})
+    if '"_checked": "未確認' in (a_.get('biosample_attributes_json') or ''):
+        return 'inferred_same_project'
+    reg = (a_.get('lat_lon') or '').strip()
     if v == reg:
         return 'archive'
     if not reg:

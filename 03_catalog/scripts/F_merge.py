@@ -407,6 +407,7 @@ def main():
     vmap = load_variety_map()
     for r in rows:
         norm_variety(r, vmap, elog)
+    apply_marks(rows, elog)
     for r in rows:
         p = r['bioproject']
         r['class'] = proj.get(p, {}).get('区分', '未登録')
@@ -558,7 +559,7 @@ def apply_E(rows, log):
             add_note(r, '再レビュー2：oxygen は open（論文 §2.1 が SA を open tank と書く・著者の呼び名は semi-anaerobic）。前の版の closed_unsealed は呼び名から当てた誤り')
             log['R6 PRJNA1254155 の SA を開放の槽に'] += 1
         if p == 'PRJNA1120893' and r['process'] == 'pulped_natural':
-            setv(r, 'process', 'washed', 'PM6 PRJNA1120893 の Pulped を washed に',
+            setv(r, 'process', 'washed', '用語対応表 PRJNA1120893 の Pulped を washed に',
                  '追記 6：用語対応表 21〜23 行どおり。pulped_natural（cereja descascado）の可能性あり・本文未確認')
             r['process_conf'] = '推測'
         if p in ('PRJEB30537', 'PRJEB30538') and re.search(r'CB', a) and r['sampling_time_h'] == '0':
@@ -800,6 +801,66 @@ def norm_variety(r, vmap, log):
         log['V 品種：原文が既に正の名前'] += 1
 
 
+def apply_marks(rows, log):
+    """出どころと確かさの印の見直し（2026-12-24・印と注・出どころの突き合わせの結果）。値は変えない。印か出どころだけを直し、迷う物は弱い方の印にする。"""
+
+    def put(r, no, col, val, why):
+        if r[col] != val:
+            r['notes'] = (r['notes'] + ' ／ ' if r['notes'] else '') + f'印の見直し：{col}「{r[col] or "空"}」→「{val or "空"}」（{why}）'
+            r[col] = val
+            log[f'印の見直し {no}'] += 1
+            r.setdefault('_marks', set()).add(no)
+
+    for r in rows:
+        p, a, run, n = r['bioproject'], r['sample_alias'], r['run_accession'], r['notes']
+        if p == 'PRJNA666881':
+            for no, c in (('P2', 'process_conf'), ('O3', 'oxygen_conf'), ('A2', 'additive_conf')):
+                if r[c] == '要旨のみ':
+                    put(r, no, c, '推測', '論文がこのプロジェクトを名指ししない＝規則 4 と同じ')
+        if p == 'PRJNA1379250' and r['variety_conf'] == '要旨のみ':
+            put(r, 'V2', 'variety_conf', '推測', '論文がこのプロジェクトを名指ししない＝規則 4 と同じ')
+        m = re.search(r'表の確かさ (推測|メタデータ)）', n)
+        if m and r['variety_conf'] == '本文':
+            put(r, 'V1', 'variety_conf', m.group(1), '品種の対応表の確かさの方が弱い')
+        if p == 'PRJNA977378' and r['farm_conf'] == '本文':
+            put(r, 'F1', 'farm_conf', '推測', '同じ試料の ITS 側 PRJNA977712 の印（弱い方）にそろえる')
+        if r['farm_src'] and not r['farm'] and not r['farm_conf']:
+            put(r, 'F2', 'farm_src', '', '農園の値が空なので出どころも空にする')
+        if p == 'PRJNA1031157' and r['ferm_time_conf'] == '本文' and r['ferm_time_src'].startswith('BioSample'):
+            put(r, 'T1', 'ferm_time_src', '10.1007/s13205-024-04099-z|Carbonic maceration and fermentation|' + r['ferm_time_src'], '本文で確かめた値なので論文の節も書く')
+        if p == 'PRJNA1120893' and r['ferm_time_conf'] == '要旨のみ' and r['ferm_time_src'].startswith('BioSample'):
+            put(r, 'T2', 'ferm_time_src', '10.1007/s11274-025-04340-8|Abstract|' + r['ferm_time_src'], '長さは要旨の設計から')
+        if p == 'PRJNA1479068':
+            for no, c in (('T3', 'ferm_time'), ('O2', 'oxygen'), ('C1', 'temperature'), ('A1', 'additive')):
+                if r[c + '_conf'] == 'メタデータ' and r[c + '_src'].startswith('10.'):
+                    put(r, no, c + '_src', 'BioSample:treatment', '論文の本文に無い土の試料。process と同じ出どころ')
+        if p in ('PRJNA1439413', 'PRJNA940996') and r['ferm_time_h'] and r['ferm_time_conf'] == 'メタデータ' and re.search(r'ferm_total_h[^;／/]*推測', n):
+            put(r, 'T4', 'ferm_time_conf', '推測', '発酵の長さは最後の試料の時点からの推測')
+        if p == 'PRJNA1302651' and '_T60_' in a + '_':
+            put(r, 'T5', 'ferm_time_src', '10.1016/j.fochms.2025.100344|2.1|BioSample:sample_name', '長さは論文、採った時点は記号')
+            put(r, 'T5', 'ferm_time_conf', '推測', '採った時点の 62 h は記号からの推し（印は長さと共用）')
+        if p == 'PRJEB94051' and r['sampling_time_h'].startswith('-') and r['ferm_time_conf'] == 'メタデータ':
+            put(r, 'T7', 'ferm_time_conf', '推測', '負の時点は、収穫後に置いた時間と推測した')
+        if r['temperature_conf'] == '未確認' and not r['temperature_c']:
+            put(r, 'C2', 'temperature_conf', '', '値が空なので印も空にする')
+        if p == 'PRJNA1267765' and re.search(r'temp_kind=mass_measured（推測', n) and r['temperature_conf'] == '本文':
+            put(r, 'C3', 'temperature_conf', '推測', '論文が別の論文を引いて書いた平均で、測り方も推測')
+        if re.search(r'時点 pre_ferm は手順の文脈|発酵の始め（推測', n) and r['additive_conf'] == '本文':
+            put(r, 'A3', 'additive_conf', '推測', '入れた時点 pre_ferm は手順の文脈からの推測')
+        if p == 'PRJEB30538' and r['unit_conf'].startswith('記号からの推し') and r['process_conf'] == '本文':
+            put(r, 'P1', 'process_conf', '推測', '同じ試料の 16S 側 PRJEB30537 の印（弱い方）にそろえる')
+        if p == 'PRJEB30537' and r['oxygen'] == 'open_submerged' and r['oxygen_conf'] == '本文':
+            put(r, 'O1', 'oxygen_conf', '推測', '同じ論文の PRJEB30538 の印（弱い方）にそろえる。蓋の記載なし')
+        if run == 'SRR33250544':
+            for no, c in (('P3', 'process_conf'), ('T6', 'ferm_time_conf'), ('C4', 'temperature_conf')):
+                if r[c] == '本文':
+                    put(r, no, c, '推測', '記号 TEST＝対照区は推測')
+        if p == 'PRJNA1302651' and '_T60_' in a + '_' and r['unit_conf'] == '本文':
+            put(r, 'U1', 'unit_conf', '本文（設計）／記号からの推し（T60 を 62 h と読んだ）', '採った時点の 62 h は記号からの推し')
+    n_run = sum(1 for r in rows if r.pop('_marks', None))
+    log['印の見直しの run の数'] += n_run
+
+
 def cnt(rs):
     """（研究室, 研究, BioProject, 試料, run）。v1.1 で研究室を先頭に足した。"""
     return (len({r['lab'] for r in rs}), len({r['study_group'] for r in rs}), len({r['bioproject'] for r in rs}),
@@ -849,17 +910,17 @@ def summarize(rows, A, dups, bs_cross, bases_dup, tlog, prows, elog):
     core = [r for r in rows if r['class'] == 'コア']
     peri = [r for r in rows if r['class'] != 'コア']
     out.append('# F の集計（scripts/F_merge.py が出す・手で書き換えない）\n')
-    out.append(f'- run：目録 {len(rows)}（コア {len(core)}・周辺 {len(peri)}）／役 A の raw/A_runs_all.tsv {len(A)}'
+    out.append(f'- run：目録 {len(rows)}（コア {len(core)}・周辺 {len(peri)}）／置き場の検索の raw/A_runs_all.tsv {len(A)}'
                f'／A にあって目録に無い {len(set(A) - {r["run_accession"] for r in rows})}・目録にあって A に無い {len({r["run_accession"] for r in rows} - set(A))}'
-               f'（うち役 A の parts/A_*_目録.tsv（GSA・MG-RAST）由来 {sum(1 for r in rows if r["part"].startswith("A_"))}）')
+               f'（うち parts/A_*_目録.tsv（GSA・MG-RAST）由来 {sum(1 for r in rows if r["part"].startswith("A_"))}）')
     out.append(f'- run 番号の重複（parts をまたいで同じ run）：{len(dups)} 件 {dups[:5]}')
     out.append(f'- BioSample が 2 つ以上のプロジェクトにまたがる：{len(bs_cross)} 件・塩基数が同じ run の組：{len(bases_dup)} 件 {list(bases_dup.items())[:5]}')
     out.append(f'- 時間の 3 欄を直した run：{sum(tlog.values())}（プロジェクト別 {dict(tlog)}）')
-    out.append('- 役 E の検めの反映・品種の正の名前（規則ごとの直したマス数）：')
+    out.append('- 監査の検めの反映・品種の正の名前（規則ごとの直したマス数）：')
     for k, v in sorted(elog.items()):
         out.append(f'  - {k}：{v}')
     out.append('')
-    out.append('数の書き方＝研究室／研究／BioProject／試料（BioSample）／run。研究＝同じ試料・同じ槽を別の BioProject に分けた物を 1 つに数えた（STUDY）。研究室＝役 R が著者の所属で束ねた単位（LAB）。\n')
+    out.append('数の書き方＝研究室／研究／BioProject／試料（BioSample）／run。研究＝同じ試料・同じ槽を別の BioProject に分けた物を 1 つに数えた（STUDY）。研究室＝著者の所属で束ねた単位（LAB）。\n')
     out.append(f'- コアの研究室 {len({r["lab"] for r in core})}・研究 {len({r["study_group"] for r in core})}。'
                f'研究室ごとの run：' + '・'.join(f'{k} {v}' for k, v in collections.Counter(r['lab'] for r in core).most_common(5)))
     out.append('- BioSample が発酵の単位の数を表さない物：' + '・'.join(f'{k}（{v}）' for k, v in UNIT_NOTE.items()) + '\n')
@@ -944,7 +1005,7 @@ def summarize(rows, A, dups, bs_cross, bases_dup, tlog, prows, elog):
             cells.append(f'{len(la)}／{len(sa)}（{len(lb)}／{len(sb)}）' if sa else '0')
         out.append(f'| {g} | ' + ' | '.join(cells) + f' | {dict(an)} |')
 
-    out.append('\n## 表 6 同じ研究の 16S と ITS の対で、同じ記号の値が食い違う欄（役 R の §4-4 の点検・v1.1）\n')
+    out.append('\n## 表 6 同じ研究の 16S と ITS の対で、同じ記号の値が食い違う欄（§4-4 の点検・v1.1）\n')
     out.append('| 研究 | 欄 | 照らした記号の対 | 食い違い | 例 |')
     out.append('|---|---|---|---|---|')
     pc = pair_check(rows)
