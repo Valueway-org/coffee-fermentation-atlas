@@ -36,7 +36,7 @@ with open(out / "t1_link.tsv", "w") as w:
             bad += 1
             continue
         bs_ok = r["biosample"] in (e["sample_accession"], e["secondary_sample_accession"])
-        # 試料の記号は ENA の alias・title・library_name のどれかに含まれれば一致（提出者の書き方が欄で違うため）
+        # 試料の記号は ENA の sample_alias・sample_title・library_name・experiment_alias のどれかに含まれれば一致（提出者の書き方が欄で違うため）
         al = r["sample_alias"]
         al_ok = bool(al) and any(al == v or al in v for v in (e["sample_alias"], e["sample_title"], e["library_name"], e["experiment_alias"]))
         bad += (not bs_ok) + (not al_ok)

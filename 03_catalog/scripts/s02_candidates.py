@@ -1,5 +1,6 @@
 """手順1-2：候補の run を広く集め、BioProject ごとに束ねる。
-NCBI SRA の複数クエリ（和集合）→ runinfo、ENA の study_title/sample_title の *coffee* → read_run。"""
+NCBI SRA の複数クエリ（和集合）→ runinfo、ENA の study_title／sample_title／sample_description の *coffee* と、
+分類番号 13443（Coffea arabica）のメタゲノム → read_run。"""
 import csv, io, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import get, EUTILS, BASE

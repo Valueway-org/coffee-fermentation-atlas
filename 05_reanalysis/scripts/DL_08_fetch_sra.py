@@ -133,7 +133,7 @@ def finish(m, row):
 
 
 def run_all(jobs):
-    """取得は WORKERS 本、照らしと変換は別の WORKERS 本で流し、終わった行を順に返す。"""
+    """取得は WORKERS 本、照らしと変換は別の CV_WORKERS 本で流し、終わった行を順に返す。"""
     with ThreadPoolExecutor(WORKERS) as dl, ThreadPoolExecutor(CV_WORKERS) as cv:
         dfuts = {dl.submit(do_run, j): j for j in jobs}
         cfuts = []

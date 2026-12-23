@@ -2,6 +2,7 @@
 """DL_03: 取れた run のリードの先頭にプライマーを当て、領域を決める。
 - 各ファイルの全体から間をあけて約 N 本のリードを見る（先頭だけだと 16S と ITS が前後に並ぶファイルで偏るため・PRJNA940080 で分かった）（R1・R2 の両方。向きが混ざる作りもあるので F/R の両方を両方のリードで探す）。
 - F 向きで最も多いプライマーと R 向きで最も多いプライマー（各々 MIN_FRAC 以上）の組で領域を決める。
+入力: 01_download_log_v1.tsv。DL_02 の書く表に use・check_ok・file・region_std の列を足した物（足す台本は公開に無い）。
 出力: 02_region_calls_all_runs_v1.tsv（全 run）・02_region_calls_v1.tsv（目録の region_std と食い違う物・目録が不明の物・決まらなかった物）
 """
 import csv, sys

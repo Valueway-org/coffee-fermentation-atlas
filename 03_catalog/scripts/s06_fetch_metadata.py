@@ -1,4 +1,4 @@
-"""手順2：見直す集合の全 run（ENA filereport・全項目）と BioSample（NCBI・全属性）と BioProject（NCBI XML）を取る。
+"""手順2：見直す集合の全 run（ENA filereport・下の FIELDS の項目）と BioSample（NCBI・全属性）と BioProject（NCBI XML）を取る。
 使い方: python3 s06_fetch_metadata.py  （対象は review_set.txt の 1 列目）"""
 import csv, io, json, os, re, sys, xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(__file__))

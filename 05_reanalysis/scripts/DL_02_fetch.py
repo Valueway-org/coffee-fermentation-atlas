@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DL_02: 00_download_list_v1.tsv の fastq を ENA (HTTPS) から取り、md5 を照らす。
 - 並列は最大 4 本。取れた物は raw_fastq/<bioproject>/ に置く。
-- 既にあって md5 が合う物は取り直さない（再実行で続きから）。
+- 既にある物は取り直さない（再実行で続きから）。md5 は数え直し、合わなければ記録の md5_ok が False になる。
 - 途中のファイルは .part に書き、md5 が合ってから名前を変える。消さない。
 - ディスクの空きが 100 GB を切ったら新しい取得を止める。
 記録: 01_download_log_v1.tsv（ファイルごと）

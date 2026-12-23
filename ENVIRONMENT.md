@@ -1,6 +1,6 @@
 # Environment versions (v1)
 
-Recorded 2026-12-19 on macOS (arm64). Exact pinned builds are in `05_reanalysis/env/*_explicit.txt` (conda explicit spec) and `*_packages.txt`.
+Recorded 2026-12-19 on macOS (arm64). Exact pinned builds are in `05_reanalysis/env/*_explicit.txt` (conda explicit spec); `amplicon2_packages.txt` is a readable list of the packages of `env/amplicon2`.
 
 ## Catalog build (`03_catalog/scripts`)
 
@@ -35,7 +35,7 @@ Why v2: the earlier environment (R 4.4.3, dada2 1.34.0) could not load `dada2.so
 | curl | 8.21.0 |
 | pigz | 2.8 |
 
-## Reference databases (not redistributed; fetched by `P02_fetch_refs.py`)
+## Reference databases (not redistributed; `P02_fetch_refs.py` fetches SILVA and UNITE Fungi, the other two are downloaded by hand)
 
 | Marker | Database | Version | Source |
 |---|---|---|---|
@@ -44,4 +44,4 @@ Why v2: the earlier environment (R 4.4.3, dada2 1.34.0) could not load `dada2.so
 | ITS | UNITE general FASTA, Fungi, dynamic | 10.2 (2026-11-20) | UNITE |
 | ITS (kingdom check) | UNITE general FASTA, all eukaryotes, dynamic | 10.2 (2026-11-20) | UNITE |
 
-sha256 of every file: `05_reanalysis/ref/00_reference_db_versions.tsv`.
+sha256 of the first three: `05_reanalysis/ref/00_reference_db_versions.tsv` (UNITE for all eukaryotes is not in this table).

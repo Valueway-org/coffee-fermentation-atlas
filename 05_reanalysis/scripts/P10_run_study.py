@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """1 つの研究×領域を、固定した 1 本の手順で通す（手順＝05_reanalysis/00_手順_v1.md＝internal record, not included）。
 
-  1. run の一覧＝目録（03_catalog/public_data_catalog_v1.tsv）の bioproject×region_std。単/対は ENA の filereport。
-  2. プライマーを当てる：各 run の頭 5,000 読みで、scripts/primers.tsv の同じ印（16S/ITS）の対を全部試し、
+  1. run の一覧＝目録（03_catalog/public_data_catalog_v1.tsv）の bioproject×region_std。単/対は 00_download_list_v1.tsv の layout、
+     そこに無い run だけ ENA の filereport。
+  2. プライマーを当てる：最大 6 run の頭 5,000 読みで、scripts/primers.tsv のその領域の対（領域が不明の時は同じ印の全部）を試し、
      R1 の頭に正のプライマー・R2 の頭に逆のプライマーが見つかる割合の一番高い対を選ぶ。
-     ≥50%＝除く（見つからない読みは捨てる）／<5%＝既に除かれている（除かない）／その間＝除く＋印を付ける。
+     ≥50%＝除く（見つからない読みは捨てる）／<5%＝既に除かれている（頭は除かず、3' の読み抜けだけ除く。50 塩基未満は捨てる）／その間＝除く＋印を付ける。
      R1 に逆のプライマーが 20% 以上＝向きが混ざる（印を付けて止める）。
   3. cutadapt：-a FWD...rc(REV) / -A REV...rc(FWD)（5' は必ず・3' の読み抜けはあれば除く）。
-  4. 切る長さ：除いた後の頭 5,000 読み（最大 10 run）の位置ごとの質の中央値が 25 を下回る所で切る。
+  4. 切る長さ：除いた後の頭 5,000 読み（最大 10 run）の位置ごとの質の中央値を 5 塩基の窓で平均し、
+     25 を下回る所で切る（読みの 9 割が届く長さまで）。
      16S の対は、切った長さの和 ≥ 増幅の長さの上限＋20 になるよう延ばす。ITS は切らない（長さが種で違う）。
-  5. DADA2（P11_dada2.R）→ 6. 属の表（P12_genus.py）。
+  5. DADA2（P11_dada2.R）。既定（--stage asv）はここまで。
+  6. 名前付けと属の表は --stage taxonomy で、P13_assign.R → P12_genus.py。
 所要時間とメモリ（最大の常駐）は /usr/bin/time -l で測る。
 
 使い方：
@@ -230,7 +233,7 @@ def main():
     ap.add_argument("--settings", default=None, help="S2 で固定した設定の json（無い時は手順書 §3 の既定の規則）")
     ap.add_argument("--marker", choices=["16S", "ITS"], default=None, help="混在 run（region が 混在:…）の時にどちらを通すか")
     ap.add_argument("--out-suffix", default=None, help="結果の置き場に足す印（S2 の候補を分ける）")
-    ap.add_argument("--use-split", action="store_true", help="v1.16：役 DL が分けた run は split_fastq/<BP>/<run>_<界>_1/_2 を読む（ほかは raw）。分けた run は t2 を当てない")
+    ap.add_argument("--use-split", action="store_true", help="v1.16：役 DL が分けた run は split_fastq/<BP>/<run>_<界>_1/_2 を読む（ほかは raw）。分けた run は P06b --split の表（t2v2s_）で確かめる")
     ap.add_argument("--s1-runs", action="store_true", help="v1.18：S1 の始点終点の表 v1.1 で役が始点・終点・副終点・中間の run だけを流す（S4_ratios.py が領域を決める run と同じ）")
     a = ap.parse_args()
     if a.region.startswith("混在:"):
@@ -347,7 +350,7 @@ def main():
 
     def FQ(r, n):
         """入力の置き場の約束（手順書 §2）。対＝<run>_1/_2。単＝<run>_1 か ENA の名のままの <run>.fastq.gz。
-        混在 run＝役 DL が分けた split_fastq/<bioproject>/<run>_<16S|ITS>_1/_2（単は _single）。
+        混在 run＝役 DL が分けた split_fastq/<bioproject>/<run>_<16S|ITS>_1/_2（DL_04 が _single を付けるのは、対のファイルもある run の単の読みだけ）。
         向きが入れ替わりの run は _1 と _2 を入れ替えて返す（v1.5）"""
         if r in swap:
             n = 3 - n

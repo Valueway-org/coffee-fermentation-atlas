@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""DL_04: 混在の 3 研究（PRJEB14106・PRJNA940080・PRJNA1530974）のリードを、先頭のプライマーで 16S と ITS に分ける。
+"""DL_04: 混在の研究のリードを、先頭のプライマーで 16S と ITS に分ける。既定は PRJEB14106・PRJNA940080・PRJNA1530974 の 3 つ。
+公開の 04_mixed_run_split_v1.tsv は、引数で足した物を含む 7 つ（うち 23 run は混在でないと決まった）。
+入力の 01_download_log_v1.tsv は DL_03 と同じ（use などの列が要る）。
 - 対のリードは R1・R2 のどちらかで当たったプライマーのマーカーで決める。両方が当たって食い違う物と、どちらも当たらない物は other。
 - 対でないファイル（ERRxxx.fastq.gz）は 1 本ずつ同じ様に分ける。
 出力: split_fastq/<bioproject>/<run>_{16S,ITS,other}[_1|_2].fastq.gz

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""DL_01: 目録のコア×amplicon の run を ENA filereport で引き、取得の一覧を作る（read-only）。
+"""DL_01: 目録のコア×amplicon の run と、設定決め用の周辺の run（下の extra）を ENA filereport で引き、取得の一覧を作る（read-only）。
 出力: 05_reanalysis/00_download_list_v1.tsv（run ごと・ENA のファイル URL・md5・bytes）
-      05_reanalysis/03_non_ena_deferred_v1.tsv（ENA に無い run）
+      05_reanalysis/03_non_ena_deferred_v1.tsv（ENA に run が無いか、fastq が無い run。この表の run を取る台本は公開に無い）
 """
 import csv, json, sys, time, urllib.request, urllib.parse
 from pathlib import Path

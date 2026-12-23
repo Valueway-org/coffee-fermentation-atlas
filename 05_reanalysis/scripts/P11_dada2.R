@@ -1,6 +1,6 @@
 # DADA2 の本体（研究×領域を 1 回で通す）。呼び手＝P10_run_study.py。引数＝params.json
 # 入力：プライマーを除いた fastq（または除く必要が無かった元の fastq）
-# 出力：seqtab.rds・asv.tsv・track.tsv・taxonomy_<ref>.tsv・genus_<ref>.tsv（長い形）
+# 出力：err.rds・seqtab_nochim.rds・asv.tsv・track.tsv・sessionInfo.txt（名前付けは P13_assign.R、属の表は P12_genus.py）
 suppressPackageStartupMessages({
   library(dada2)
   library(jsonlite)
@@ -40,7 +40,7 @@ tm(sprintf("質で切った：%d run のうち %d run が %d 本以上残った"
 filtF <- filtF[keep]
 if (paired) filtR <- filtR[keep]
 
-# 2) 誤りの型を学ぶ（研究×領域ごと＝同じ配列の機械の 1 回と見なす。違う時は P10 が分ける）
+# 2) 誤りの型を学ぶ（研究×領域ごと＝同じ配列の機械の 1 回と見なす。機械の回が違っても分けていない）
 errF <- learnErrors(filtF, multithread = thr, nbases = p$learn_nbases, randomize = TRUE, verbose = 0)
 if (paired) errR <- learnErrors(filtR, multithread = thr, nbases = p$learn_nbases, randomize = TRUE, verbose = 0)
 # 質の値が数段に丸められた機械（NovaSeq・HiSeq 3000/4000・NextSeq・MiniSeq）は、誤りの率が質に対して

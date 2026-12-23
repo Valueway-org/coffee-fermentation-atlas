@@ -6,7 +6,8 @@
 - ITS：UNITE general FASTA release for Fungi 10.2（2026-11-20・DOI 10.15156/BIO/3671841・
   singletons を RefS にした dynamic を含む・UNITE が DADA2 向けに勧める物）。
 外への送信なし（公開の GET だけ）。既に有るファイルは取り直さず、sha256 だけ数え直す。
-出力：ref/00_reference_db_versions.tsv
+取るのは SILVA と UNITE（菌）だけ。GTDB r220 と UNITE の全真核の版は手で取る。
+出力：ref/00_reference_db_versions.tsv（公開の表を上書きする。照らしはしないので、先に控えて比べる）
 """
 import hashlib
 import json

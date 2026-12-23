@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """S4 の入力の照合（流す前）。単位の表（10_unit_table_v1.3.tsv）の run ごとに、raw_fastq の fastq が
-  ①最後まで解凍できる ②読みの数が 塩基数（全ファイルの和）が ENA の base_count と一致するを確かめる。
-  ENA の fastq_md5 と一致すれば「md5一致」、NCBI の道で作られた fastq（md5 は違う）は「読み数一致」と書く。
+  ①最後まで解凍できる ②塩基数（全ファイルの和）が ENA の base_count と一致する、を確かめる。
+  ENA の fastq_md5 と一致すれば「md5一致」、NCBI の道で作られた fastq（md5 は違う）は「塩基数一致」と書く。
 ENA の filereport は公開の read-only（out/<BP>/00_ENA_filereport.tsv に残す）。名前は使わない。
 出力：out/<BP>/00_input_check.tsv と画面の 1 行。使い方：python3 -I P08_verify_inputs.py <BioProject> [...]
 """

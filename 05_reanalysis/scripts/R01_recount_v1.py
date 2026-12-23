@@ -14,10 +14,12 @@ Expected outputs (compared at the end; exit code 1 on any mismatch):
 The read counts were produced by the pipeline in REPRODUCE.md (DADA2 ASVs -> taxonomy with SILVA 138.2, GTDB r220,
 UNITE 10.2 -> ASVs classed as numerator / denominator / excluded for each ratio). This script starts from those counts.
 Rules re-implemented here (same constants as the analysis code used for the paper):
-  - a sample with fewer than 1,000 target reads is not measurable; a zero on one side gets a pseudo-count of 0.5;
+  - a sample with fewer than 1,000 target reads, or with both counts zero, is not measurable; when only one of the two
+    counts is zero, 0.5 is added to both;
   - per study, units (tank / farm) are averaged over layers; paired studies use end - start per unit, group studies
-    use mean(end units) - mean(start units); a paired study with several units is 'split' if units disagree in sign;
-  - S01_Cesar (20 farms) also gets a 95% t-interval of the mean change;
+    use mean(end units) - mean(start units);
+  - S01_Cesar (20 farms) is judged by the sign of the mean of the farms' changes, and that mean gets a 95% t-interval;
+    any other paired study with several units is 'split' if the judgments of its units differ;
   - a laboratory is 'split' if its studies disagree; laboratories are counted, no sign test.
   - within-study comparisons: two-sided Welch t-test on unit means at the pre-set end time, except Q3-5 (with vs
     without added water), which tests each farm's change from 0 h to its last sampling; Holm correction over the main
@@ -234,7 +236,8 @@ def s4_b1_sensitivity(problems):
     """B1 (SILVA 138.2, main version) with Enterobacterales reads without a family added to the denominator.
 
     The main definition, fixed before taxonomic assignment, leaves these reads out. Every other rule is unchanged.
-    Also reports their share of Enterobacterales reads, pooled over the start and over the end samples of each study.
+    Also re-counts these reads and all Enterobacterales reads, pooled over the start and over the end samples of each
+    study, and compares both with the expected table (the shares themselves are printed by N_numbers.py).
     """
     studies = {r["study"]: r for r in read(RES / "s4_studies_v1.tsv")}
     groups = defaultdict(list)

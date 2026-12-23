@@ -7,6 +7,7 @@
 配列も分類の名も元のファイルのまま（種の段を落とすだけ）。属でそろえる手順なので、種の段は使わない。
 入力：ref/unite_10.2_fungi/extracted/sh_general_release_dynamic_20.11.2026.fasta（sha256 91dae6cc…a8c1・登録済み）
 出力：ref/unite_10.2_fungi/unite_10.2_dynamic_toGenus.fa（見出し＝k__…;p__…;c__…;o__…;f__…;g__…;）
+この後、比べ用の UNITE 8.3 も同じく切る。8.3 を取る P02b は公開に無いので、公開の物だけで流すと、10.2 の出力を書いた後に止まる。
 """
 import hashlib
 from pathlib import Path

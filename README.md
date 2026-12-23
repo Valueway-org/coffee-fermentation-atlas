@@ -4,7 +4,7 @@
 **Affiliation:** Value Way Inc. (株式会社 Value Way), Japan  
 **Contact:** contact@valueway.coffee, or an issue in this repository
 
-Code and curated inputs that build the **Coffee Fermentation Atlas v1** catalog (dataset on Hugging Face, planned address https://huggingface.co/datasets/valueway/coffee-fermentation-atlas, live from release) and run a uniform amplicon re-analysis of the public runs it lists. *Coffee Fermentation Atlas* is the name of the project. v1 consists of the catalog (dataset), the methods and re-analysis code (this repository), and the re-analysis results reported in the accompanying paper (in preparation); no map is included yet.
+Code and curated inputs that build the **Coffee Fermentation Atlas v1** catalog (dataset on Hugging Face: https://huggingface.co/datasets/valueway/coffee-fermentation-atlas) and run a uniform amplicon re-analysis of the public runs it lists. *Coffee Fermentation Atlas* is the name of the project. v1 consists of the catalog (dataset), the methods and re-analysis code (this repository), and the re-analysis results reported in the accompanying paper (in preparation); no map is included yet.
 
 - **Catalog**: 1,477 public sequencing runs (49 projects; INSDC, NGDC GSA, MG-RAST) of coffee fruit, mucilage, beans and fermentation water, each annotated with processing method, variety, altitude, farm, fermentation time, oxygen condition, temperature and additives, with a source (DOI + section, or metadata field) and a confidence label. In v1, 262 filled cells (254 in the core set) lack a source pointer, a confidence label or both; the dataset card counts them by variable. Coordinates are not masked, and we collected none in the field. Most are copied from the source archive record (INSDC, NGDC GSA or MG-RAST), but not all: of 1,054 runs with coordinates, 852 match the archive record exactly, 40 were copied from it with fewer decimal places, and 162 had none in the archive and were filled from the source paper. The column `lat_lon_src` in the dataset says which (`archive`, `archive_rounded`, `paper`). Farm names come from the cited papers or archive records (`farm_src`); the link of a run to a farm is sometimes our inference (`farm_conf = inferred`).
 - **Re-analysis pipeline**: download → primer/region check → cutadapt → DADA2 → genus tables, with one fixed set of rules for every study.
@@ -27,11 +27,11 @@ Directory and file names are in English. The contents of the tables (column name
 | `03_catalog/scripts/b04_variety_map.py` | variety normalization against the World Coffee Research catalog |
 | `02_plan/01_variety_map_v1.tsv` | variety map read by `F_merge.py` (links to the WCR variety page in `wcr_url`; WCR descriptions are not copied) |
 | `05_reanalysis/` | re-analysis |
-| `05_reanalysis/scripts/DL_*.py` | download FASTQ from ENA/SRA, read primers in ~2,000 reads per run, split runs that mix 16S and ITS |
+| `05_reanalysis/scripts/DL_*.py` | download FASTQ from ENA/SRA, read primers in ~2,000 reads per FASTQ file, split runs that mix 16S and ITS |
 | `05_reanalysis/scripts/P*.py`, `P*.R` | environment, reference DBs, input checks, DADA2 pipeline, genus tables |
 | `05_reanalysis/00_download_list_v1.tsv` | download manifest (layout single/paired) |
 | `05_reanalysis/02_region_calls_all_runs_v1.tsv` | primer hits per run (region decision) |
-| `05_reanalysis/04_mixed_run_split_v1.tsv` | 16S/ITS read counts for mixed runs |
+| `05_reanalysis/04_mixed_run_split_v1.tsv` | 16S/ITS read counts after splitting the runs of seven projects (23 of the 170 runs turned out not to be mixed) |
 | `05_reanalysis/10_unit_table_v1.3.tsv` | replicate units (tank, lot, batch, layer) per run |
 | `05_reanalysis/ref/00_reference_db_versions.tsv` | versions and sha256 of SILVA 138.2, GTDB r220, UNITE 10.2 |
 | `05_reanalysis/env/*_explicit.txt` | exact conda environments |
@@ -41,7 +41,7 @@ Directory and file names are in English. The contents of the tables (column name
 | `CHANGELOG.md` | what changed between versions |
 | `MANIFEST.sha256` | sha256 of every file in this repository |
 
-Code comments are in Japanese; this README, `REPRODUCE.md` and `ENVIRONMENT.md` are in English. Some comments begin with a short label for the step of the work they belong to (pipeline, review, planning); the labels carry no meaning for reuse.
+Code comments are mostly in Japanese (`R00`, `R01` and `N_numbers.py` are in English); this README, `REPRODUCE.md` and `ENVIRONMENT.md` are in English. Some comments begin with a short label for the step of the work they belong to (pipeline, review, planning); the labels carry no meaning for reuse.
 
 Directory and file names were translated from Japanese after the catalog was built. Some code comments still cite the earlier Japanese file names (the free-text notes in the tables were changed on 2026-12-20 to name the English files, or to say that a file is an internal record that is not included): `02_計画/` = `02_plan/`, `03_目録/` = `03_catalog/`, `05_再解析/` = `05_reanalysis/`, `*_目録.tsv` = `*_catalog.tsv`, `*_論文対応.tsv` = `*_paper_map.tsv`, `公開データ目録_v1.tsv` = `public_data_catalog_v1.tsv`, `02_領域の決め_全run_v1.tsv` = `02_region_calls_all_runs_v1.tsv`, `04_混在の分け_v1.tsv` = `04_mixed_run_split_v1.tsv`, `10_単位の表_v1*.tsv` = `10_unit_table_v1*.tsv`. The rename did not change any table content. The catalog's sha256 has changed since, with the edits listed in `REPRODUCE.md` (A2); the current value is given there.
 
@@ -55,7 +55,7 @@ See `REPRODUCE.md`. In short:
 # run every command from the repository root
 # 1. Rebuild the catalog from the curated inputs (no network; Python ≥3.10 standard library only)
 (cd 03_catalog && python3 -I scripts/F_merge.py)
-shasum -a 256 03_catalog/public_data_catalog_v1.tsv   # expect dea198de4c49e4fb…
+shasum -a 256 03_catalog/public_data_catalog_v1.tsv   # expect 482e5d4e7c2aa0ed…
 
 # 2. Re-count the paper's direction table and within-study comparisons (no network; seconds)
 python3 -I 05_reanalysis/scripts/R01_recount_v1.py   # ends with "OK: all re-counted values match …"
@@ -73,14 +73,14 @@ Data: see `LICENSE-DATA.md`. In short:
 - **What we made** (curated annotations, `*_src`/`*_conf` columns, verdicts, BioProject ↔ paper tables, the variety map, region calls, unit table, summaries): CC BY 4.0.
 - **Copies of public archive metadata** (INSDC: NCBI/ENA/DDBJ; NGDC GSA; MG-RAST), e.g. accessions, sample names, titles, BioSample attributes, file URLs and checksums, including `03_catalog/raw/A_runs_*.tsv` and `05_reanalysis/00_download_list_v1.tsv`: these are copies of public records and remain under the terms of the source archive. They are not relicensed by us. `LICENSE-DATA.md` lists the archive pages we read.
 - Variety descriptions from World Coffee Research are not redistributed; see the WCR page linked in `wcr_url`.
-- Reference databases are not redistributed; `P02_fetch_refs.py` downloads them from their publishers under their own licenses.
+- Reference databases are not redistributed; `P02_fetch_refs.py` downloads SILVA and UNITE (Fungi) from their publishers, and GTDB and UNITE for all eukaryotes are downloaded by hand, all under their own licenses.
 
 ## Citation
 
 Please cite the dataset, this repository, the paper, and the original studies listed in the catalog's `papers` table.
 
 - Repository: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (code), version 1.0.1. Value Way Inc. https://github.com/Valueway-org/coffee-fermentation-atlas
-- Dataset: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (dataset). Value Way Inc. https://huggingface.co/datasets/valueway/coffee-fermentation-atlas (planned address; live from release)
+- Dataset: Yagi T. *AI agents annotate and audit processing methods in public coffee fermentation data* (dataset). Value Way Inc. https://huggingface.co/datasets/valueway/coffee-fermentation-atlas
 - Paper: preprint in preparation; the link will be added when it is posted
 
 GitHub's "Cite this repository" button uses `CITATION.cff`.

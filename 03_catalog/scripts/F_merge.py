@@ -5,14 +5,16 @@
 
 入力：
   parts/D<n>_catalog.tsv・parts/D<n>_paper_map.tsv（n=1..6）
-  parts/A_GSA_catalog.tsv（あれば・区分＝周辺）
+  parts/A_*_catalog.tsv・parts/A_*_paper_map.tsv（GSA と MG-RAST の分）
   10_target_projects_v1.tsv（区分＝コア／周辺）
   raw/A_runs_all.tsv（run の総数の照合）
-  parts/E_検め_v1.tsv（internal record, not included・あれば・監査の当否。列 run_accession, field, verdict を想定）
+  parts/E_work/judged_v1.tsv（監査の当否。読む列＝run・sid・col・verdict・time_sem）
+  ../02_plan/01_variety_map_v1.tsv（品種の正の名前）
+  ../05_reanalysis/04_mixed_run_split_v1.tsv・02_region_calls_all_runs_v1.tsv（読みで見た領域）・10_unit_table_v1.3.tsv（単位）
 出力：
   public_data_catalog_v1.tsv（1 行＝1 run・型の 43 列＋F が足した列）
   paper_map_v1.tsv
-  F_work/F_summary.md（判定の表）・F_work/F_summary.json・F_work/F_merge_log.md（重複・直しの記録）
+  F_work/F_summary.md（判定の表）・F_work/F_summary.json（重複・直しの記録は F_summary.md の頭）
 """
 import csv, collections, glob, json, os, re, sys
 
@@ -147,13 +149,15 @@ def split_verdict(r):
 #   R0（A がある run）：run の全部の行の n_16S・n_ITS を足し、少ない側の割合＝min／(n_16S＋n_ITS)。
 #       ≥ 0.05 → 混在、< 0.05 → 多い側の 1 つの領域。n_16S＋n_ITS が 1,000 未満なら A では決めず B へ。
 #   R1（B）：どのプライマーにも当たらない読み（detail の「-=」の割合・ファイルの平均）が 0.5 を超える run、
-#       またはマーカーに当たった数（marker_hits の合計）が 100 未満の run は、読みでは決めない（目録の値のまま＝不明なら不明のまま）。
+#       またはマーカーに当たった数（marker_hits の合計）が 100 未満の run は、読みでは決められない。
+#       その run は region_std と marker を「不明」にし、再解析の対象から外す（もとから「不明」の run も含む。下の apply_reads）。
 #   R2（B）：marker_hits の 16S と ITS の少ない側の割合が 0.05 以上（両方 > 0）→ 混在。
 #   R3（B）：それ以外は多いマーカーの 1 つの領域（18S・26S も同じ扱い）。
-#   領域の名前：DL_03 の region_det が「<マーカー>-<区間>」（側のみ・混在?・不明 でない）でそのマーカーの物ならそれ。
+#   領域の名前：DL_03 の region_det が「<マーカー>-<区間>」（側のみ・不明 でない）でそのマーカーの物ならそれ。
+#       （「混在?:…」は _part が中の「ITS」だけを拾い得る。今の公開の表に「混在?」は 1 つも無い。）
 #       無ければ目録の今の値の同じマーカーの部分。それも無ければ「<マーカー>-不明」。
 #       混在は「混在:<16S の名前>+<ITS の名前>」。
-#   当てない run：PRJEB29145 の 16S-V4（上の SPLIT29145 で同じ規則で決めた物）。
+#   当てない run：shotgun の run と、PRJEB29145 の 16S-V4（上の SPLIT29145 で同じ規則で決めた物）。
 READS_PATH = '../05_reanalysis/02_region_calls_all_runs_v1.tsv'
 READS_MINOR_MIN = 0.05
 READS_UNASSIGNED_MAX = 0.5
@@ -461,7 +465,7 @@ def add_note(r, msg):
 
 def apply_E(rows, log):
     """監査の検め（parts/E_検め_v1.md＝internal record, not included・parts/E_work/judged_v1.tsv）の直す案を、抜いた行だけでなく同じ型の行全部に当てる。
-    規則ごとの直した run 数は log（F_work/F_summary.md の頭）に出る。"""
+    規則ごとの直したマス数は log（F_work/F_summary.md の頭）に出る。"""
     def setv(r, col, val, rule, msg):
         if r[col] != val:
             old = r[col]
@@ -661,7 +665,8 @@ def apply_G(rows, log):
 
 
 def apply_M(rows, log):
-    """第 2 段の計画 v5 §6 の目録の直す案 M-1・M-2（作成者の決め・2026-12-19・再解析の作業で当てた）。値の欄は変えず notes に足す。
+    """第 2 段の計画 v5 §6 の目録の直す案 M-1・M-2（作成者の決め・2026-12-19・再解析の作業で当てた）は、値の欄を変えず notes に足す。
+    下の M-6・M-9〜M-11 と S4 の直しは値の欄も変える（process_conf・sample_type・sampling_time_h・target_region・ferm_time_h）。
     本文の控え＝G_本番/fulltext/PMC12817937.txt（10.1128/msystems.01364-25・internal record, not included）。
     M-1：Fig 1 の説明「SW2 and SW3 … at 50 h … from the top and middle of the barrel, respectively. SW4 and SW5 … at 100 h … top and middle」（IW も同じ）。
     M-2：Methods「collected in triplicate from independent tanks so that an early sampling does not disturb the fermentation process of later samples」。
@@ -733,7 +738,8 @@ UNIT_COLS = [('arm', 'unit_arm'), ('time_h', 'unit_time_h'), ('tank_id', 'tank_i
 
 def apply_units(rows, log):
     """M-3（計画 v5 §2-1・§6）：S0 の単位の表（05_reanalysis/10_unit_table_v1.tsv・S0 の係。旧い版は internal record, not included。読むのは UNIT_PATH）の単位の欄を run で結んで写す。
-    表に無い run（S0 の対象外）は空欄。値は S0 の表のまま（F は直さない）。"""
+    表に無い run（S0 の対象外）は空欄。値は S0 の表のまま写す。写した後、乾燥の途中の run の sampling_time_h を空にし、
+    PRJNA1031157 の rep_kind・unit_conf に留保を足す（下の R4・R6）。"""
     if not os.path.exists(UNIT_PATH):
         return
     U = {u['run']: u for u in csv.DictReader(open(UNIT_PATH), delimiter='\t')}
@@ -812,7 +818,7 @@ def pair_key(a):
 
 
 def pair_check(rows):
-    """審査の §4-4（v1.1）：同じ研究の 16S と ITS の対の BioProject で、記号ごとに 7 項目ほかが揃うかを照らす。"""
+    """審査の §4-4（v1.1）：同じ研究の、アンプリコンの BioProject どうし（多くは 16S と ITS の対。マーカーは見ない）で、記号ごとに 7 項目ほかが揃うかを照らす。"""
     res = []
     for sg, rs in groupby(rows, lambda r: r['study_group']).items():
         bps = sorted({r['bioproject'] for r in rs if r['assay'] != 'shotgun'})

@@ -4,13 +4,15 @@
 Scope (re-review 4, point 6): this script does not produce every number in those texts. Not produced here: the
 second-reader model comparison (29 papers read, 27 compared, and its counts), the audit agents' re-check of 1,299
 supplementary values, the cloud cost and times, dates, and the design numbers of the original papers. Each key names
-one number (the script stops on a duplicate key). The re-analysis numbers in section 7 are read from the result tables
-in 05_reanalysis/results/ (written by the re-analysis scripts); they are not recomputed here.
+one number (the script stops on a duplicate key). Most re-analysis numbers in section 7 are read from the result tables
+in 05_reanalysis/results/ (written by the re-analysis scripts); only the B1 changes per unit of S01_Cesar and S04 and the
+shares of Enterobacterales reads without a family are computed here, from the per-sample counts.
 
 Usage (from the repository root):
   python3 -I 03_catalog/scripts/N_numbers.py [--data DIR] [--out FILE]
-    --data  the folder with the released dataset tables (runs.tsv, papers.tsv, flavor_measurements.tsv,
-            paper_licenses.tsv); default 03_catalog/dataset_view (written by G_dataset_view.py)
+    --data  the folder with the released dataset tables (runs.tsv, papers.tsv, curation_notes_ja.tsv,
+            flavor_measurements.tsv, paper_licenses.tsv): give the dataset's data/ folder. The default,
+            03_catalog/dataset_view (written by G_dataset_view.py), lacks the last two tables, so the script stops there
     --out   write the numbers as a TSV (key, value, definition); default: print only
 
 Reads, besides the dataset tables, these files of this repository:
@@ -18,7 +20,7 @@ Reads, besides the dataset tables, these files of this repository:
   03_catalog/parts/E_work/judged_v1.tsv              the audited sample
   03_catalog/raw/A_runs_*.tsv                        archive records as retrieved
   05_reanalysis/results/*.tsv, 05_reanalysis/02_region_calls_all_runs_v1.tsv
-No number here is typed by hand. Numbers that cannot be derived from released files (for example the second-reader
+No value here is typed by hand. Numbers that cannot be derived from released files (for example the second-reader
 comparison, the cloud cost and times) are not produced here; the paper says where they come from.
 """
 import argparse
@@ -171,7 +173,7 @@ put('spec_unnamed_full_text', sum(1 for r in unconf if r['process_conf'] == 'ful
 put('spec_unnamed_projects', len({r['bioproject'] for r in unconf}), 'projects')
 for bp, n in sorted(C(r['bioproject'] for r in unconf).items()):
     put('spec_unnamed_' + bp, n, 'runs')
-put('spec_unnamed_excl_candidate', len(unconf) - len(cand), 'unnamed minus the candidate 48')
+put('spec_unnamed_excl_candidate', len(unconf) - len(cand), 'unnamed minus the runs of the two candidate projects (spec_candidate)')
 put('spec_named', len(spec) - len(unconf), 'specific minus unnamed')
 put('pct_named', pct(len(spec) - len(unconf), len(app)), 'of applicable')
 put('spec_paper_named', len(paper) - len(unconf), 'paper-sourced runs whose paper names the project')
@@ -216,7 +218,7 @@ put('core_with_sampling_time', len(st), 'core runs with sampling_time_h')
 st78 = [r for r in st if not r['ferm_time_src'].strip() or not r['ferm_time_conf'].strip()]
 put('core_sampling_time_no_ft_src_conf', len(st78), 'of those lacking the shared fermentation-time src or conf')
 put('core_sampling_time_no_ft_src_conf_value_blank', sum(1 for r in st78 if not r['ferm_time_h'].strip()),
-    'of those, ferm_time_h itself blank (not in the 222, which counts filled cells)')
+    'of those, ferm_time_h itself blank (not in the count of filled cells without source or confidence)')
 put('core_farm_blank', sum(1 for r in core if not r['farm'].strip()), 'core farm blank')
 put('core_temperature_blank', sum(1 for r in core if not r['temperature_c'].strip()), 'core temperature blank')
 oxf = [r for r in core if r['oxygen'].strip()]
@@ -281,8 +283,8 @@ post_same = sum(1 for r in R if r['bioproject'] != 'PRJCA061024' and not r['biop
 put('released_cells_10cols_excl_gsa_mgrast', post_same, 'the same without the NGDC GSA and MG-RAST projects')
 
 # ---------------------------------------------------------------- 5. regions and archive records
-notes = {n['run_accession']: n['notes_ja'] for n in rd(os.path.join(A.data, 'curation_notes_ja.tsv'))} if os.path.exists(os.path.join(A.data, 'curation_notes_ja.tsv')) else {}
-put('runs_region_changed_by_reads', sum(1 for v in notes.values() if '読みの領域：region_std「' in v), 'curation note records a region change from the reads')
+notes = {n['run_accession']: n['notes_ja'] for n in rd(os.path.join(A.data, 'curation_notes_ja.tsv'))} if os.path.exists(os.path.join(A.data, 'curation_notes_ja.tsv')) else sys.exit('curation_notes_ja.tsv is missing in --data')
+put('runs_region_changed_by_reads', sum(1 for v in notes.values() if '読みの領域：region_std「' in v), 'curation note of the type 読みの領域 (rules R0, R2, R3 of F_merge.py); not all changes, see region_check_changed')
 put('runs_region_changed_from_unknown', sum(1 for v in notes.values() if re.search(r'読みの領域：region_std「[^」]*不明[^」]*」', v)), 'of those, previously unknown')
 mixed = [r for r in core if r['region_std'].startswith('mixed:')]
 put('core_mixed_runs', len(mixed), 'core runs with region_std mixed')
@@ -291,6 +293,21 @@ rice = [a for a in RAW.values() if 'oryza' in a.get('biosample_attributes_json',
 put('rice_host_projects', len({a['bioproject'] for a in rice}), 'projects whose archive records name Oryza sativa')
 put('rice_host_runs', len(rice), 'their runs')
 RC = rd(os.path.join(ROOT, '05_reanalysis', '02_region_calls_all_runs_v1.tsv'))
+# region_std before the read check (region_std of the table above) against the released value, run by run
+RS = {r['run_accession']: r['region_std'] for r in R}
+moved = []
+for x in RC:
+    old_region, new_region = x['region_std'].replace('混在', 'mixed').replace('不明', 'unknown'), RS[x['run_accession']]
+    if old_region != new_region:
+        moved.append((x['run_accession'], old_region, new_region))
+put('region_check_changed', len(moved), 'checked runs whose region_std differs from the value before the read check')
+put('region_check_changed_known', sum(1 for m in moved if 'unknown' not in m[2]), 'of those, new value has no unknown part')
+put('region_check_changed_marker_only', sum(1 for m in moved if m[2].endswith('-unknown') and not m[2].startswith('mixed:')), 'of those, marker known but region unknown')
+put('region_check_changed_mixed_part_unknown', sum(1 for m in moved if m[2].startswith('mixed:') and 'unknown' in m[2]), 'of those, mixed with an unknown ITS region')
+put('region_check_changed_to_unknown', sum(1 for m in moved if m[2] == 'unknown'), 'of those, set to unknown (rule R1)')
+put('region_check_changed_was_unknown', sum(1 for m in moved if 'unknown' in m[1]), 'of those, value before had an unknown part')
+other = [m for m in moved if m[2] != 'unknown' and '読みの領域：region_std「' not in notes.get(m[0], '')]
+put('region_check_changed_other_notes', len(other), 'of those, changed in another step (PRJEB29145 split, PRJNA1302651 ITS1 to ITS2)')
 # compare classes within core 16S-V3V4
 v34 = [r for r in core if r['region_std'] == '16S-V3V4']
 for k in ('washed', 'anaerobic_sealed'):
@@ -385,7 +402,7 @@ put(f's4_{s04}_lab', st4[s04]['lab'], 'its laboratory group')
 # re-review 3, point 1: counted studies whose start or end runs are among the 187 runs whose paper does not name the project
 un_runs = {r['run_accession'] for r in unconf}
 hit_st = sorted({s['study'] for s in SC if s['run'] in un_runs and s['role'] in ('start', 'end') and s['study'] in cs4})
-put('s4_studies_using_unnamed_runs', ','.join(hit_st), 'counted studies with start/end runs among the 187')
+put('s4_studies_using_unnamed_runs', ','.join(hit_st), 'counted studies with start/end runs among the runs whose paper does not name the project')
 
 
 def entero_na(study, roles):

@@ -12,11 +12,14 @@ P06（登録の版）が PRJEB67468 で「止める」になった原因（原�
     読みの引き金がプライマーから少しずれても合う。
   - 各 run の _1 と _2 の両方で、頭 12 塩基が F 集合に入る割合を数える。高い方のファイルを「正の側」とし、run の向きを
     「そのまま」（_1 が正）／「入れ替わり」（_2 が正）とする。両方とも 0.2 以上なら「混ざる」。
-  - 領域は正の側の F 集合で決める（V4 と V3V4 は逆の 806R が同じで R 集合では分けられない）。0.5 以上の対の領域。
-  - (A) プライマーの道は P06 と同じ（_1 と _2 を入れ替えても数える）。
+  - 領域は、(A) プライマーの道と (B) 正の側の F 集合の道の割合が一番高い対の領域にする（V4 と V3V4 は逆の 806R が同じで
+    R 集合では分けられない）。一番高い割合が 0.5 未満なら判定不能。
+  - (A) プライマーの道は _1 と _2 を入れ替えても数える。v1.14 から、読みの頭にプライマーの 3' 側 16 塩基がある割合で数える
+    （P06 は cutadapt で数えた）。
 判定：読みの領域＝目録の region_std → 一致。違う・判定不能 → 止める。向きは結果に書き、P10 が入れ替わりの run の _1/_2 を入れ替える。
-出力：out/<bioproject>/t2v2_region_<region>.tsv、署名 ref/signatures_v2/
-使い方：python3 -I P06b_t2_region_v2.py <bioproject> <region_std> | --signatures-only <16S|ITS>
+出力：out/<bioproject>/t2v2_region_<region>.tsv（--pairs の時は t2v3_、--split の時は t2v2s_）、署名 ref/signatures_v2/
+使い方：python3 -I P06b_t2_region_v2.py <bioproject> <region_std> [--pairs <対の名,…> | --split] | --signatures-only <16S|ITS>
+  --pairs＝挙げた対だけを当てる。--split＝DL_04 が分けた split_fastq を読む。
 """
 import csv
 import gzip

@@ -26,7 +26,7 @@ PLAN = os.path.join(os.path.dirname(CAT), '02_plan')
 HF = os.path.join(CAT, 'dataset_view')
 DATASET_SHA = {
     'runs.tsv': 'b438e79ed570d36ada74b1e5189c8c8a99c19ab56d70b0c5e9ada25920916dae',
-    'curation_notes_ja.tsv': 'ff711b6001ef311a4a68fa841069baca20731b97f0b3b673faed6bf42bf83331',
+    'curation_notes_ja.tsv': '2f7cb0ab2906525e065ebb5187ed515eb62edd0e09857183e22d8ff4ebabf35b',
     'papers.tsv': '10139273bef4d5d3c576f44fe2458c165778d5dd839a177f10c41abaa371a671',
     'variety_map.tsv': 'e7ce9b0c001f66518538fb466bb1c98a345b5867c15acf2e224e863c57208c88',
 }
@@ -174,8 +174,8 @@ def fmt_latlon(la, lo, nd):
 
 # ---------- 座標の出どころ（再レビュー 2・9、2026-12-20） ----------
 # lat_lon_src：archive＝登録（INSDC・NGDC GSA・MG-RAST の run の表 raw/A_runs_*.tsv）と文字まで同じ／
-#   archive_rounded＝登録の値を小数点以下の桁を減らして写した／paper＝登録の欄が空で、論文から補った（どの論文かは curation_notes_ja）
-# lat_lon_note：座標が run の農園の位置と合わない事が分かっている行だけ（全部を照らしたのではない）
+#   archive_rounded＝登録の値を小数点以下の桁を減らして写した／changed＝どれでもない（今の表には 0 件）／paper＝登録の欄が空で、論文から補った（どの論文かは curation_notes_ja）
+# lat_lon_note：座標が run の農園の位置と違う、または違う恐れがあると分かっている行だけ（全部を照らしたのではない）
 REG = {}
 for f in ('A_runs_all.tsv', 'A_runs_gsa.tsv', 'A_runs_mgrast.tsv'):
     for a_ in rd(os.path.join(CAT, 'raw', f)):
@@ -319,7 +319,7 @@ for p in rd(os.path.join(CAT, 'paper_map_v1.tsv')):
                'mapping_note_ja': fix_note(p['mapping_note'])})
 wr(os.path.join(HF, 'papers.tsv'), list(pp[0].keys()), pp)
 
-# ---------- 5. 品種の対応表（WCR の説明文の写し 2 列は外し、URL だけ残す） ----------
+# ---------- 5. 品種の対応表（WCR の説明文の写しは入力の表の時点で外してあり、URL だけが残る） ----------
 vm = rd(os.path.join(PLAN, '01_variety_map_v1.tsv'))
 for v in vm:
     v['conf'] = CONF.get(v['conf'], v['conf'])
