@@ -395,12 +395,15 @@ def entero_na(study, roles):
     return 100 * na_ / tot_ if tot_ else 0.0
 
 
-shares = {s: entero_na(s, ('start', 'end')) for s in cs4}
-top = max(shares, key=shares.get)
-put('s4_entero_unassigned_top_study', top, 'study with the largest share of Enterobacterales reads without a family')
-put('s4_entero_unassigned_top_pct_start_end', round(shares[top], 1), '% of Enterobacterales reads, start and end samples')
-put('s4_entero_unassigned_top_pct_with_mid', round(entero_na(top, ('start', 'end', 'mid')), 1), '% including middle time points')
-put('s4_entero_unassigned_others_max_pct', round(max(v for k, v in shares.items() if k != top), 1), '% largest among the other counted studies')
+# version 1.0.1: start and end are given apart (pooling them hid how uneven the share is in PRJEB14106)
+for s in cs4:
+    for role in ('start', 'end'):
+        put(f's4_entero_no_family_pct_{role}_{s}', round(entero_na(s, (role,)), 1), f'% of Enterobacterales reads without a family, {role} samples pooled')
+for e in rd(os.path.join(RES, 'expected_s4_b1_sensitivity_v1.tsv')):
+    if e['study'] in cs4 and e['size']:
+        put('s4_b1_sensitivity_size_' + e['study'], f"{float(e['size']):.3f}", 'change in B1 (SILVA) with reads without a family in the denominator')
+for e in rd(os.path.join(RES, 'expected_s4_b1_sensitivity_counts_v1.tsv')):
+    put('s4_b1_sensitivity_counts_' + e['edition'], f"up {e['up']} down {e['down']} split {e['split']}", 'laboratory counts, same sensitivity (added after the results were seen)')
 s5 = rd(os.path.join(RES, 'expected_s5_comparisons_v1.tsv'))
 mains = [e for e in s5 if e['role'] == 'main']
 put('s5_comparisons', len(mains), 'main comparisons')
@@ -410,6 +413,9 @@ put('s5_testable_without_Q3-4', sum(1 for e in mains if e['p_holm'] and e['id'] 
 for e in rd(os.path.join(RES, 'expected_s5_sensitivity_v1.tsv')):
     if e['reading'] in ('sensitivity_outcome_F1', 'B_sensitivity_unit_is_run') and e['diff'] and e['p'] and float(e['p']) < 0.05:
         put(f"s5_alt_{e['id']}_{e['reading']}", f"diff {float(e['diff']):.2f} p {e['p']}", 'exploratory alternative')
+for e in s5:
+    if e['role'] == 'secondary' and e['id'] != 'Q3-1' and e['p'] and float(e['p']) < 0.05:   # Q3-1 is in the table above
+        put(f"s5_alt_{e['id']}_secondary_outcome_{e['ratio']}", f"diff {float(e['diff']):.2f} p {e['p']}", 'exploratory alternative')
 rc = C(r['id'] for r in rd(os.path.join(RES, 's5_run_counts_v1.tsv')))
 put('s5_run_count_rows', sum(rc.values()), 'rows of s5_run_counts_v1.tsv')
 put('s5_run_count_rows_Q3-3_Q3-4', rc['Q3-3'] + rc['Q3-4'], 'rows of the two designs not checked by R00')

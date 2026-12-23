@@ -8,6 +8,7 @@ Inputs (all in this repository, no network, Python >= 3.10 standard library only
   05_reanalysis/10_unit_table_v1.3.tsv           replicate units (arm, time, tank) per run
 Expected outputs (compared at the end; exit code 1 on any mismatch):
   05_reanalysis/results/expected_s4_study_judgments_v1.tsv, expected_s4_direction_counts_v1.tsv,
+  expected_s4_b1_sensitivity_v1.tsv, expected_s4_b1_sensitivity_counts_v1.tsv,
   expected_s5_comparisons_v1.tsv, expected_s5_sensitivity_v1.tsv
 
 The read counts were produced by the pipeline in REPRODUCE.md (DADA2 ASVs -> taxonomy with SILVA 138.2, GTDB r220,
@@ -228,6 +229,50 @@ def s4(problems):
     print("\n".join(lines))
 
 
+# ---------------------------------------------------------------- sensitivity of B1 (added after the results were seen)
+def s4_b1_sensitivity(problems):
+    """B1 (SILVA 138.2, main version) with Enterobacterales reads without a family added to the denominator.
+
+    The main definition, fixed before taxonomic assignment, leaves these reads out. Every other rule is unchanged.
+    Also reports their share of Enterobacterales reads, pooled over the start and over the end samples of each study.
+    """
+    studies = {r["study"]: r for r in read(RES / "s4_studies_v1.tsv")}
+    groups = defaultdict(list)
+    for r in read(RES / "s4_sample_counts_v1.tsv"):
+        if r["ratio"] == "B1" and r["ref"] == "silva138.2":
+            groups[r["study"]].append(r)
+    got, labs = {}, {"all": defaultdict(list), "full_text_only": defaultdict(list)}
+    for sid, rows in groups.items():
+        samples, share = [], {"start": [0, 0], "end": [0, 0]}
+        for r in rows:
+            num, den, na = int(r["num"]), int(r["den"]), int(r["b1_entero_family_na"] or 0)
+            depth = as_int(r["depth"])
+            lr, oz = sample_value(depth, num, den + na)
+            samples.append({"role": r["role"], "unit": r["unit_ja"], "layer": r["layer_ja"], "depth": depth, "num": num,
+                            "den": den + na, "lr": lr, "oz": oz})
+            if r["role"] in share:
+                share[r["role"]][0] += na
+                share[r["role"]][1] += na + den + int(r["b1_entero_other_family"] or 0)
+        st = studies[sid]
+        j = judge_study(st, samples, "end", "main")
+        got[sid] = [j["judgment"], "" if j["size"] is None else f"{j['size']:.6f}"] + [str(v) for p in ("start", "end") for v in share[p]]
+        if st["in_direction_count"] == "yes":
+            labs["all"][st["lab"]].append(j["judgment"])
+            if st["in_full_text_edition"] == "yes":
+                labs["full_text_only"][st["lab"]].append(j["judgment"])
+    exp = {e["study"]: [e[c] for c in ("judgment", "size", "start_no_family", "start_enterobacterales", "end_no_family",
+                                       "end_enterobacterales")] for e in read(RES / "expected_s4_b1_sensitivity_v1.tsv")}
+    if got != exp:
+        problems.append(f"S4 B1 sensitivity: expected {exp}, got {got}")
+    print("Sensitivity of B1, added after the results were seen (reads without a family counted in the denominator, SILVA 138.2):")
+    for e in read(RES / "expected_s4_b1_sensitivity_counts_v1.tsv"):
+        lj = [judge_lab(v)[0] for v in labs[e["edition"]].values()]
+        row = [len(lj), sum(len(v) for v in labs[e["edition"]].values()), lj.count(UP), lj.count(DOWN), lj.count(SPLIT)]
+        if row != [int(e[c]) for c in ("labs", "studies", "up", "down", "split")]:
+            problems.append(f"S4 B1 sensitivity counts {e}: got {row}")
+        print(f"  {e['edition']:<15} labs {row[0]} (studies {row[1]}): up {row[2]}, down {row[3]}, split {row[4]}")
+
+
 # ---------------------------------------------------------------- within-study comparisons
 def welch(x, y):
     if len(x) < 2 or len(y) < 2:
@@ -343,6 +388,7 @@ def s5(problems):
 def main():
     problems = []
     s4(problems)
+    s4_b1_sensitivity(problems)
     s5(problems)
     if problems:
         print(f"MISMATCH: {len(problems)}")
