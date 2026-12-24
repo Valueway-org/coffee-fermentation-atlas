@@ -166,7 +166,7 @@ for r in paper:
 put('spec_paper_names_yes', outcome['yes'], 'paper-sourced runs: papers.tsv marks the cited paper as naming the project')
 put('spec_paper_names_no', outcome['no'], 'paper-sourced runs: papers.tsv marks the cited paper as not naming the project')
 put('spec_paper_candidate_only', outcome['candidate_only'], 'paper-sourced runs citing a candidate paper that papers.tsv names only in mapping_note_ja (no DOI link)')
-put('spec_unnamed', len(unconf), 'specific runs whose process_src paper does not name the project (papers.paper_names_project != yes)')
+put('spec_unnamed', len(unconf), 'specific runs whose process_src paper does not name the project in the text we could read (papers.paper_names_project != yes)')
 put('spec_unnamed_inferred', sum(1 for r in unconf if r['process_conf'] == 'inferred'), 'of those inferred')
 put('spec_unnamed_abstract_only', sum(1 for r in unconf if r['process_conf'] == 'abstract_only'), 'of those abstract_only')
 put('spec_unnamed_full_text', sum(1 for r in unconf if r['process_conf'] == 'full_text'), 'of those full_text')
@@ -399,10 +399,10 @@ nodm = [v for k, v in d04.items() if '_DM' not in k]
 put(f's4_{s04}_tanks_without_DM', len(nodm), 'tanks left without DM')
 put(f's4_{s04}_sign_without_DM', 'up' if all(v > 0 for v in nodm) else 'down' if all(v < 0 for v in nodm) else 'split', 'sign without the DM tanks')
 put(f's4_{s04}_lab', st4[s04]['lab'], 'its laboratory group')
-# re-review 3, point 1: counted studies whose start or end runs are among the 187 runs whose paper does not name the project
+# re-review 3, point 1: counted studies whose start or end runs are among the 187 runs whose paper does not name the project in the text we could read
 un_runs = {r['run_accession'] for r in unconf}
 hit_st = sorted({s['study'] for s in SC if s['run'] in un_runs and s['role'] in ('start', 'end') and s['study'] in cs4})
-put('s4_studies_using_unnamed_runs', ','.join(hit_st), 'counted studies with start/end runs among the runs whose paper does not name the project')
+put('s4_studies_using_unnamed_runs', ','.join(hit_st), 'counted studies with start/end runs among the runs whose paper does not name the project in the text we could read')
 
 
 def entero_na(study, roles):
@@ -481,7 +481,7 @@ for c, n in C(r['compare_class'] for r in core).most_common():
 linked = {p['bioproject'] for p in P if p['doi'] and p['class'] == 'core'}
 put('core_projects_linked_paper', len(linked), 'core projects with a DOI in papers.tsv')
 put('core_dois', len({p['doi'] for p in P if p['doi'] and p['class'] == 'core'}), 'distinct DOIs of core projects')
-put('papers_doi_rows_names_project_no', sum(1 for p in P if p.get('paper_names_project') == 'no'), 'papers rows where the paper does not name the project')
+put('papers_doi_rows_names_project_no', sum(1 for p in P if p.get('paper_names_project') == 'no'), 'papers rows where the paper does not name the project in the text we could read')
 VC = [('process', 'process'), ('variety', 'variety'), ('altitude', 'altitude'), ('farm', 'farm'), ('ferm_time', 'fermentation time'),
       ('oxygen', 'oxygen'), ('temperature', 'temperature'), ('additive', 'additive')]
 for s, lab in VC:
@@ -550,7 +550,7 @@ nn = [r for r in R if r['additive'] == 'none@-']
 put('additive_none_runs', len(nn), 'runs with additive = none@-')
 for k, n in sorted(C(r['additive_conf'] or 'blank' for r in nn).items()):
     put('additive_none_conf_' + k, n, 'runs with none@- by additive_conf')
-put('additive_none_stated_in_paper', sum(1 for r in nn if r['additive_conf'] in ('full_text', 'abstract_only')), 'none@- stated in a paper (full_text or abstract_only)')
+put('additive_none_conf_full_text_or_abstract_only', sum(1 for r in nn if r['additive_conf'] in ('full_text', 'abstract_only')), 'runs with none@- labelled full_text or abstract_only (a count of labels, not of what the papers state)')
 # sampling time moved to the notes (re-review 4, point 2)
 put('sampling_time_moved_to_notes', sum(1 for v in notes.values() if 'E反映：sampling_time_h「' in v and '」→「空」' in v and ('E0155' in v or 'E0478' in v)),
     'runs whose inferred sampling time was moved from sampling_time_h to the notes')

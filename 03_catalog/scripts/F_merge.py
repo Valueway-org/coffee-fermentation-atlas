@@ -501,13 +501,13 @@ def apply_E(rows, log):
             setv(r, 'ferm_time_conf', '要旨のみ', 'E3 工程の長さの印を要旨のみに', 'E0331・E0519：長さは要旨の設計で BioSample ではない')
         if r['ferm_time_h'] not in ('', 'not_applicable') and not r['ferm_time_conf']:
             setv(r, 'ferm_time_conf', '推測', 'E3 印が空の工程の長さ', 'E0544・E0921・E0822：src と印が空だった')
-        # 規則 4：要旨がアクセッションを名指ししない論文に結び付けた値は 推測（E 直す案 2）
+        # 規則 4：読めた範囲（要旨）でアクセッションの名指しを確かめられない論文に結び付けた値は 推測（E 直す案 2）
         weak = ((p == 'PRJNA706460' and r['process'] == 'pulped_natural') or p == 'PRJEB38035'
                 or (p in ('PRJNA1088924', 'PRJNA1089065') and re.match(r'^F?L', a)))
         if weak:
             for c in [k for k in TYPE_COLS if k.endswith('_conf')]:
                 if r[c] == '要旨のみ':
-                    setv(r, c, '推測', 'E4 名指しの無い要旨の印を推測に', 'E0824・E0934〜E0951・E0486')
+                    setv(r, c, '推測', 'E4 名指しを確かめられない要旨の印を推測に', 'E0824・E0934〜E0951・E0486')
         # 規則 5：温度（E0025・E0032・E0097・E0101）
         if p in ('PRJEB30537', 'PRJEB30538', 'PRJEB31746') and a.startswith('DM') and r['temperature_c'] == '11-15':
             setv(r, 'temperature_c', '13-15', 'E5 雲南 Zhang の DM の温度', 'DM は始め約 15℃・終わり約 13℃。11℃ は DP の終わり')
@@ -802,7 +802,8 @@ def norm_variety(r, vmap, log):
 
 
 def apply_marks(rows, log):
-    """出どころと確かさの印の見直し（2026-12-24・印と注・出どころの突き合わせの結果）。値は変えない。印か出どころだけを直し、迷う物は弱い方の印にする。"""
+    """出どころと確かさの印の見直し（2026-12-24・印と注・出どころの突き合わせの結果）。値は変えない。印か出どころだけを直し、迷う物は弱い方の印にする。
+    印の意味は、データセットの field_definitions.md §0（Confidence）。"""
 
     def put(r, no, col, val, why):
         if r[col] != val:
@@ -816,11 +817,11 @@ def apply_marks(rows, log):
         if p == 'PRJNA666881':
             for no, c in (('P2', 'process_conf'), ('O3', 'oxygen_conf'), ('A2', 'additive_conf')):
                 if r[c] == '要旨のみ':
-                    put(r, no, c, '推測', '論文がこのプロジェクトを名指ししない＝規則 4 と同じ')
+                    put(r, no, c, '推測', '読めた範囲では、論文によるプロジェクトの名指しを確かめられない＝規則 4 と同じ')
         if p == 'PRJNA1379250' and r['variety_conf'] == '要旨のみ':
-            put(r, 'V2', 'variety_conf', '推測', '論文がこのプロジェクトを名指ししない＝規則 4 と同じ')
+            put(r, 'V2', 'variety_conf', '推測', '読めた範囲では、論文によるプロジェクトの名指しを確かめられない＝規則 4 と同じ')
         if r['process_src'] and not r['process'] and not r['process_conf']:
-            put(r, 'P4', 'process_src', '', '精製法の値が空なので出どころも空にする。登録の文は process_raw に残る')
+            put(r, 'P4', 'process_src', '', '精製法の値が空なので出どころも空にする。登録の文の精製に関わる部分は process_raw に残る')
         m = re.search(r'表の確かさ (推測|メタデータ)）', n)
         if m and r['variety_conf'] == '本文':
             put(r, 'V1', 'variety_conf', m.group(1), '品種の対応表の確かさの方が弱い')

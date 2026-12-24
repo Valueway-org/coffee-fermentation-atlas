@@ -17,10 +17,10 @@ Expected sha256 (verified 2026-12-24 on a clean copy of this repository after th
 
 | File | sha256 (first 16) |
 |---|---|
-| `public_data_catalog_v1.tsv` | `11278706b8239c5b` |
+| `public_data_catalog_v1.tsv` | `1bee0ab6d0d897a8` |
 | `paper_map_v1.tsv` | `88a5108400f72297` |
 
-`F_merge.py` reads `parts/D*_catalog.tsv` (curated per-study tables), `parts/A_*_catalog.tsv` (the NGDC GSA and MG-RAST projects), `parts/*_paper_map.tsv`, `10_target_projects_v1.tsv`, `raw/A_runs_all.tsv`, `parts/E_work/judged_v1.tsv`, `../02_plan/01_variety_map_v1.tsv`, and from `../05_reanalysis/`: `04_mixed_run_split_v1.tsv`, `02_region_calls_all_runs_v1.tsv`, `10_unit_table_v1.3.tsv`. It writes the catalog, the paper table and `F_work/` (summary tables).
+`F_merge.py` reads `parts/D*_catalog.tsv` (curated per-study tables), `parts/A_*_catalog.tsv` (the NGDC GSA and MG-RAST projects), `parts/*_paper_map.tsv`, `10_target_projects_v1.tsv`, `raw/A_runs_all.tsv`, `parts/E_work/judged_v1.tsv`, `../02_plan/01_variety_map_v1.tsv`, and from `../05_reanalysis/`: `04_mixed_run_split_v1.tsv`, `02_region_calls_all_runs_v1.tsv`, `10_unit_table_v1.3.tsv`. It writes the catalog, the paper table and `F_work/` (summary tables). For 2 runs (SRR34907980 and SRR34907984) the unit table keeps the original label 本文 (`full_text`), and `F_merge.py` writes `full_text+inferred_from_sample_codes` to `unit_conf` in the catalog, because reading the code T60 as 62 h is our inference.
 
 ### A2. Write the dataset tables (offline, seconds)
 
